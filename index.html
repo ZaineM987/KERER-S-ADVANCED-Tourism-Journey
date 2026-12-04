@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Kererū's Advanced Tourism &amp; Eco-Conservation Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Rule 3: Macron-Verified Typography — Lora (native Latin Extended-A serif) + Inter (clean geometric sans with aligned macrons ā ē ī ō ū) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        /* QA Phase 6 Smartphone-First Touch & Scroll Architecture:
+           Never freeze vertical panning on mobile, even when a swipe starts on a button or card */
+        html, body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f4f7f6; /* Kererū Canopy cool mist-slate */
+            width: 100%;
+            height: 100%;
+            min-height: 100vh;
+            height: 100dvh;
+            position: relative;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+            overscroll-behavior-y: none;
+            color: #132a23;
+        }
+
+        /* Lock serif headings to Lora's native 700 weight so macrons (ā ē ī ō ū) never trigger fallback drift */
+        h1, h2, h3, .serif-heading {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 700 !important;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+            font-synthesis: none;
+        }
+
+        /* Rule 1: Kererū Canopy Architectural Grid (Iridescent Emerald-Teal + Subtle Plum Mist) */
+        .canopy-grid {
+            background-color: #f4f7f6;
+            background-image:
+                radial-gradient(circle at 18% 18%, rgba(16, 185, 129, 0.12) 0%, transparent 46%),
+                radial-gradient(circle at 84% 76%, rgba(112, 26, 117, 0.06) 0%, transparent 50%),
+                linear-gradient(to right, rgba(6, 95, 70, 0.065) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 95, 70, 0.065) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+            z-index: 0;
+        }
+
+        /* Composed Senior-Secondary Motion */
+        .animate-float { animation: float 4.6s ease-in-out infinite; transform-origin: bottom center; }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-7px) scale(1.015); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+
+        .animate-verified-lift { animation: verified-lift 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes verified-lift {
+            0% { transform: translateY(0) scale(1); }
+            45% { transform: translateY(-9px) scale(1.04); }
+            100% { transform: translateY(0) scale(1.02); }
+        }
+
+        .animate-canopy-glow { animation: canopy-glow 3.2s ease-in-out infinite alternate; }
+        @keyframes canopy-glow {
+            0% { box-shadow: 0 0 12px rgba(6, 95, 70, 0.16); }
+            100% { box-shadow: 0 0 24px rgba(112, 26, 117, 0.20); }
+        }
+
+        .game-btn {
+            box-shadow: 0 4px 0px rgba(6, 78, 59, 0.15);
+            transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.12s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease, border-color 0.15s ease;
+            touch-action: pan-y !important;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(3px) !important;
+            box-shadow: 0 1px 0px rgba(6, 78, 59, 0.16) !important;
+        }
+        .level-locked { filter: grayscale(92%) opacity(0.60); pointer-events: none; }
+
+        .error-shake { animation: shake 0.38s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(3px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        .screen-container { transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease-in-out; }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+
+        /* Tasteful Canopy-Motif Confetti */
+        .particle { position: absolute; pointer-events: none; animation: pop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; z-index: 100; font-size: 1.5rem; }
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+        }
+
+        /* Editorial Milestone Pips */
+        .milestone-active { opacity: 1; transform: scale(1.08); transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .milestone-done { opacity: 1; transform: scale(1); transition: all 0.35s ease; }
+        .milestone-pending { opacity: 0.32; transform: scale(0.92); transition: all 0.3s ease; }
+
+        /* Unfrozen, Reliable Mobile Scroll System */
+        .scroll-area {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y !important;
+            overflow-y: auto !important;
+            overflow-x: hidden;
+        }
+        .scroll-area * {
+            touch-action: pan-y;
+        }
+        .scroll-area::-webkit-scrollbar { width: 7px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(6, 95, 70, 0.06); border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: rgba(6, 95, 70, 0.38); border-radius: 10px; }
+
+        .tts-active {
+            box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.45), 0 8px 20px rgba(6, 95, 70, 0.14);
+            border-color: #0f766e !important;
+            transform: scale(1.008);
+            transition: all 0.25s ease-in-out;
+        }
+
+        /* Editorial Case Brief Pointer */
+        .case-brief-card { position: relative; }
+        .case-brief-card::after {
+            content: ''; position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%);
+            border-width: 14px 14px 0; border-style: solid; border-color: #ffffff transparent transparent transparent;
+            display: block; width: 0; z-index: 1;
+        }
+        .case-brief-card::before {
+            content: ''; position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+            border-width: 17px 17px 0; border-style: solid; border-color: #99f6e4 transparent transparent transparent;
+            display: block; width: 0; z-index: 0;
+        }
+
+        .canopy-drift { position: absolute; opacity: 0.18; animation: drift linear infinite; pointer-events: none; z-index: 0; font-size: 2.5rem; filter: grayscale(15%); }
+        @keyframes drift { from { transform: translateX(-18vw) rotate(0deg); } to { transform: translateX(118vw) rotate(220deg); } }
+
+        .canopy-halo {
+            position: absolute; top: -12%; left: -10%; width: 340px; height: 340px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(112, 26, 117, 0.06) 50%, rgba(255,255,255,0) 72%);
+            border-radius: 50%; pointer-events: none; z-index: 0;
+        }
+
+        #level-visual div { font-size: 3.1rem !important; line-height: 1 !important; }
+        @media (min-width: 640px) { #level-visual div { font-size: 4.5rem !important; } }
+    </style>
+</head>
+<body>
+
+    <!-- Rule 1: Kererū Canopy Architectural Background -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden canopy-grid">
+        <div class="canopy-halo"></div>
+        <div class="canopy-drift" style="top: 14%; animation-duration: 58s; font-size: 2.8rem;">🌿</div>
+        <div class="canopy-drift" style="top: 42%; animation-duration: 72s; animation-delay: -24s; font-size: 2.5rem;">🏔️</div>
+        <div class="canopy-drift" style="top: 72%; animation-duration: 64s; animation-delay: -15s; font-size: 2.9rem;">🌊</div>
+        <div class="absolute bottom-0 w-full h-1/3 bg-gradient-to-t from-emerald-950/[0.06] via-teal-900/[0.02] to-transparent"></div>
+    </div>
+
+    <!-- Native Aotearoa Wildlife SVG Templates (Led by Flagship Kererū) -->
+    <!-- Flagship Kererū: Iridescent teal-emerald head, bronze-plum neck sheen, crisp snow-white chest singlet, crimson beak & feet, and tawa/rimu canopy sprig -->
+    <template id="svg-kereru">
+        <svg viewBox="0 0 110 110" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" aria-label="Kererū native wood pigeon">
+            <defs>
+                <linearGradient id="kereru-head" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0f766e"/>
+                    <stop offset="55%" stop-color="#065f46"/>
+                    <stop offset="100%" stop-color="#115e59"/>
+                </linearGradient>
+                <linearGradient id="kereru-plum" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#701a75"/>
+                    <stop offset="55%" stop-color="#881337"/>
+                    <stop offset="100%" stop-color="#4c1d95"/>
+                </linearGradient>
+                <linearGradient id="kereru-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#115e59"/>
+                    <stop offset="50%" stop-color="#581c87"/>
+                    <stop offset="100%" stop-color="#1e293b"/>
+                </linearGradient>
+            </defs>
+            <!-- Canopy Branch & Berry Emblem -->
+            <path d="M16,93 Q55,89 96,95" stroke="#5c4033" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <path d="M77,92 Q86,81 95,84 Q88,92 77,92 Z" fill="#059669"/>
+            <circle cx="88" cy="88" r="3.2" fill="#881337"/>
+            <!-- Tail Feathers -->
+            <path d="M27,76 L11,97 L25,95 L38,80 Z" fill="#1e293b"/>
+            <path d="M25,77 L17,95" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Plump Body & Back -->
+            <ellipse cx="52" cy="63" rx="28" ry="26" fill="url(#kereru-wing)"/>
+            <!-- Iridescent Bronze-Plum Neck & Upper Shoulder Sheen -->
+            <path d="M40,36 C52,32 70,38 74,52 C65,55 48,54 38,48 Z" fill="url(#kereru-plum)"/>
+            <!-- Crisp Snow-White Chest Singlet -->
+            <path d="M49,50 C63,49 77,55 76,69 C75,82 61,88 47,85 C42,76 43,60 49,50 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <!-- Sculpted Wing Fold -->
+            <path d="M26,56 C34,46 53,48 56,64 C52,75 35,80 25,72 Z" fill="url(#kereru-head)" opacity="0.92"/>
+            <path d="M31,61 Q43,64 51,61 M30,68 Q42,71 49,68" stroke="#701a75" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <!-- Iridescent Emerald-Teal Head -->
+            <circle cx="62" cy="31" r="14.5" fill="url(#kereru-head)"/>
+            <!-- Crimson Eye Ring & Dark Eye -->
+            <circle cx="67.5" cy="29" r="3.4" fill="#be123c"/>
+            <circle cx="67.8" cy="29" r="2.1" fill="#0f172a"/>
+            <circle cx="68.5" cy="28.2" r="0.8" fill="#ffffff"/>
+            <!-- Crimson Beak with Pale Tip -->
+            <path d="M75,28 L89,31 L75,35 Z" fill="#be123c"/>
+            <path d="M84,30 L89,31 L84,32.5 Z" fill="#fde68a"/>
+            <!-- Crimson Feet Gripping Branch -->
+            <path d="M49,85 L47,92 M52,86 L52,92 M61,85 L60,92 M64,85 L65,92" stroke="#be123c" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+    </template>
+    <template id="svg-kakapo"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl"><ellipse cx="50" cy="60" rx="32" ry="33" fill="#587f39"/><path d="M22,52 C16,68 24,84 38,86 C34,74 34,60 30,50 Z" fill="#46682c"/><path d="M78,52 C84,68 76,84 62,86 C66,74 66,60 70,50 Z" fill="#46682c"/><path d="M38,62 Q50,66 62,62 M36,72 Q50,76 64,72 M40,81 Q50,84 60,81" stroke="#a6c86b" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="50" cy="34" r="21" fill="#6b9444"/><ellipse cx="50" cy="36" rx="16" ry="13" fill="#d4dfab"/><circle cx="42" cy="34" r="3.4" fill="#111"/><circle cx="58" cy="34" r="3.4" fill="#111"/><circle cx="43" cy="32.8" r="1.1" fill="#fff"/><circle cx="59" cy="32.8" r="1.1" fill="#fff"/><path d="M45,38 C50,36 55,38 54,44 C52,48 48,48 46,44 Z" fill="#cfc3a7" stroke="#6b624f" stroke-width="1"/><path d="M42,41 L32,40 M42,43 L33,46 M58,41 L68,40 M58,43 L67,46" stroke="#2c3e26" stroke-width="1.2" stroke-linecap="round"/><path d="M40,89 L38,96 M44,89 L44,96 M56,89 L56,96 M60,89 L62,96" stroke="#7d6e58" stroke-width="3" stroke-linecap="round"/></svg></template>
+    <template id="svg-piwakawaka"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl"><path d="M40,55 C40,40 50,30 65,30 C75,30 80,40 75,55 C70,70 50,75 40,55 Z" fill="#8B5A2B"/><path d="M60,35 C70,35 75,45 70,55 Z" fill="#4A3020"/><ellipse cx="55" cy="50" rx="15" ry="10" fill="#E6DCC8"/><path d="M75,45 L85,42 L78,50 Z" fill="#333"/><circle cx="65" cy="40" r="3" fill="#000"/><circle cx="66" cy="39" r="1" fill="#fff"/><path d="M45,55 C20,40 10,60 15,80 C30,70 45,75 55,65 Z" fill="#A08060"/><path d="M15,80 C25,85 45,85 55,75" fill="none" stroke="#fff" stroke-width="2"/><path d="M50,70 L45,85 M55,70 L55,85" stroke="#333" stroke-width="2"/></svg></template>
+    <template id="svg-kekeno"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl"><path d="M10,85 C30,95 70,95 80,70 C90,40 75,20 60,25 C50,28 45,45 35,55 C20,70 10,70 10,85 Z" fill="#4a4441"/><path d="M40,70 C50,85 70,80 60,65 Z" fill="#302c2a"/><circle cx="65" cy="35" r="3" fill="#000"/><circle cx="80" cy="32" r="4" fill="#1a1a1a"/><path d="M82,35 L95,40 M82,38 L93,45" stroke="#000" stroke-width="1.5" stroke-linecap="round"/></svg></template>
+    <template id="svg-kiwi"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl"><path d="M40,75 L40,90 M35,90 L45,90 M60,75 L60,90 M55,90 L65,90" stroke="#d97736" stroke-width="4" stroke-linecap="round"/><ellipse cx="50" cy="55" rx="35" ry="25" fill="#5c4033"/><circle cx="25" cy="45" r="15" fill="#5c4033"/><path d="M12,50 Q5,65 2,80" stroke="#e8c39e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="20" cy="42" r="2.5" fill="#000"/></svg></template>
+    <template id="svg-huntaway"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl"><path d="M30,90 L30,50 C30,30 50,30 60,35 C75,40 85,50 85,70 L85,90 Z" fill="#111111"/><path d="M60,65 C75,65 85,75 85,90 L60,90 Z" fill="#c47029"/><circle cx="55" cy="40" r="4" fill="#c47029"/><path d="M75,55 C85,55 85,65 85,70 C75,70 70,65 75,55 Z" fill="#c47029"/><path d="M35,35 C25,45 25,60 35,55 Z" fill="#111111"/><circle cx="85" cy="55" r="3" fill="#000"/><circle cx="65" cy="45" r="2.5" fill="#fff"/><circle cx="66" cy="45" r="1.5" fill="#000"/></svg></template>
+    <template id="svg-kea"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl"><path d="M40,80 L40,90 M55,80 L55,90" stroke="#333" stroke-width="4" stroke-linecap="round"/><path d="M20,60 L5,85 L25,75 Z" fill="#4d5e3c"/><ellipse cx="45" cy="55" rx="25" ry="30" fill="#5e6b45"/><path d="M35,45 C50,45 65,70 45,80 Z" fill="#5e6b45"/><path d="M40,55 C55,55 60,70 45,75 Z" fill="#d95e16"/><circle cx="60" cy="35" r="18" fill="#5e6b45"/><path d="M75,30 C90,30 90,50 80,55 C85,45 80,40 75,40 Z" fill="#4a4a4a"/><circle cx="65" cy="32" r="2.5" fill="#000"/><circle cx="55" cy="40" r="4" fill="#d95e16" opacity="0.6"/></svg></template>
+    <template id="svg-whio"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl"><ellipse cx="50" cy="60" rx="35" ry="25" fill="#5A6B7C"/><circle cx="75" cy="40" r="15" fill="#5A6B7C"/><path d="M70,55 Q80,80 40,85 Z" fill="#8B4513"/><path d="M85,35 Q98,40 88,45 Z" fill="#E6DCC8"/><circle cx="78" cy="35" r="2.5" fill="#000"/></svg></template>
+    <template id="svg-tui"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl"><path d="M30,80 Q50,90 65,70 Q75,40 60,30 Q40,30 30,50 Z" fill="#1A2B3C"/><circle cx="55" cy="60" r="6" fill="#FFF" filter="drop-shadow(0 2px 2px rgba(0,0,0,0.3))"/><circle cx="65" cy="35" r="2" fill="#000"/><path d="M68,32 Q85,35 68,40 Z" fill="#111"/></svg></template>
+    <template id="svg-ruru"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl"><ellipse cx="50" cy="65" rx="30" ry="25" fill="#5C4033"/><circle cx="50" cy="35" r="22" fill="#4A3020"/><circle cx="40" cy="35" r="8" fill="#F4C430"/><circle cx="60" cy="35" r="8" fill="#F4C430"/><circle cx="40" cy="35" r="3" fill="#000"/><circle cx="60" cy="35" r="3" fill="#000"/><path d="M45,45 L55,45 L50,55 Z" fill="#111"/></svg></template>
+    <template id="svg-takahe"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl"><ellipse cx="45" cy="60" rx="35" ry="30" fill="#204070"/><ellipse cx="70" cy="40" rx="15" ry="18" fill="#204070"/><path d="M80,30 Q95,45 80,55 Z" fill="#C03030"/><circle cx="75" cy="35" r="2.5" fill="#000"/><path d="M35,80 L35,95 M55,80 L55,95" stroke="#C03030" stroke-width="4"/></svg></template>
+
+    <!-- Rule 5: 5-Control Mobile-Optimised Top-Right Bar (Educator, Music [off], SFX [on], Speed, Speech) -->
+    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 z-[60] flex gap-1 sm:gap-2.5 pointer-events-auto items-center">
+        <button id="btn-educator" class="game-btn bg-fuchsia-900 hover:bg-fuchsia-800 text-white rounded-full w-8 h-8 sm:w-12 sm:h-12 flex items-center justify-center text-sm sm:text-xl border-2 border-white shadow-md" title="Educator Notes, CLT Citations &amp; Voice Controls" aria-label="Educator Notes">🎓</button>
+        <button id="btn-music" class="game-btn bg-slate-500 hover:bg-slate-600 text-white rounded-full w-8 h-8 sm:w-12 sm:h-12 flex items-center justify-center text-sm sm:text-xl border-2 border-white shadow-md" title="Background Ambient Music: Off (Tap to toggle)" aria-label="Toggle Background Music">🎵</button>
+        <button id="btn-sfx" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white rounded-full w-8 h-8 sm:w-12 sm:h-12 flex items-center justify-center text-sm sm:text-xl border-2 border-white shadow-md" title="Interactive Sound Effects: On (Tap to mute)" aria-label="Toggle Sound Effects">🔔</button>
+        <button id="btn-speed" class="game-btn bg-teal-700 hover:bg-teal-600 text-white rounded-full px-2 sm:px-3.5 h-8 sm:h-12 flex items-center justify-center gap-1 text-sm sm:text-base font-extrabold border-2 border-white shadow-md" title="Voice Speed: Normal 1.04x (Tap to change)" aria-label="Change Voice Speed">
+            <span id="speed-icon">🐇</span>
+            <span id="speed-label" class="text-[11px] sm:text-xs tracking-tight hidden sm:inline">Normal</span>
+        </button>
+        <button id="btn-speech" class="game-btn bg-emerald-800 hover:bg-emerald-700 text-white rounded-full w-8 h-8 sm:w-12 sm:h-12 flex items-center justify-center text-sm sm:text-xl border-2 border-white shadow-md" title="Read Aloud Current Brief" aria-label="Read Aloud">🔊</button>
+    </div>
+
+    <!-- MAIN HUB SCREEN -->
+    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-16 sm:pt-20 pb-4 z-20 pointer-events-auto">
+        <div class="bg-white/95 p-4 sm:p-6 rounded-3xl shadow-xl border-2 sm:border-4 border-emerald-200/90 mb-4 text-center max-w-4xl mx-3 z-10 shrink-0 relative overflow-hidden">
+            <!-- Signature Kererū Plumage Accent Bar -->
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-700 via-teal-600 to-fuchsia-900"></div>
+
+            <!-- Flagship Kererū Hub Badge -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mt-1 mb-2">
+                <div id="hub-badge" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50 to-fuchsia-50 border-2 border-emerald-200 flex items-center justify-center shadow-sm shrink-0 p-1"></div>
+                <div class="text-center sm:text-left">
+                    <div class="inline-flex items-center gap-1.5 bg-fuchsia-950/10 text-fuchsia-950 border border-fuchsia-900/20 px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider mb-1.5">
+                        Senior Secondary Case Atlas • Ages 15–18 (NZC Levels 6–8)
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-900 via-teal-800 to-fuchsia-900 pt-1.5 pb-0.5 drop-shadow-sm serif-heading">Kererū's Advanced Tourism &amp; Eco-Conservation Journey</h1>
+                </div>
+            </div>
+
+            <p class="text-slate-700 text-sm sm:text-base font-semibold max-w-3xl mx-auto mb-3 leading-relaxed" id="hub-instruction">Kia ora, Senior Kaitiaki! Analyse 50 multi-variable tourism, ecological, biosecurity, and governance cases across Aotearoa—progressing from foundational frameworks to systemic stewardship.</p>
+
+            <!-- Core 50 SOLO Pathway Summary + QA Unlock Control -->
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200">
+                    🌱 Modules 1–2: SOLO Multistructural
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-900 border border-teal-200">
+                    🌿 Modules 3–8: SOLO Relational
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-fuchsia-50 text-fuchsia-950 border border-fuchsia-200">
+                    🪶 Modules 9–10: SOLO Extended Abstract
+                </span>
+                <button id="btn-unlock-all" class="game-btn px-3.5 py-1 rounded-full text-xs font-extrabold border-2 bg-amber-50 text-amber-950 border-amber-300 hover:bg-amber-100" title="Unlock all 10 modules for classroom facilitation or QA review">
+                    🔓 QA: Unlock All Modules
+                </button>
+            </div>
+        </div>
+
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 relative z-10 w-full max-w-5xl px-3 sm:px-4 scroll-area flex-1 min-h-0 pb-36 sm:pb-16"></div>
+    </div>
+
+    <!-- LEVEL PLAY SCREEN (QA Phase 6: pt-24 sm:pt-24 clears all 5 top-right controls cleanly on 320px viewports) -->
+    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-24 sm:pt-24 pointer-events-none">
+
+        <!-- Top-Left Back & Milestone Bar (QA Phase 6: max-w-[38%] sm:max-w-[50%] prevents overlap with 5-button bar on 320px screens) -->
+        <div class="absolute top-2 sm:top-4 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-3 pointer-events-auto max-w-[38%] sm:max-w-[50%]">
+            <button id="btn-back" class="game-btn bg-slate-800 hover:bg-slate-700 text-white rounded-full px-3 py-1.5 sm:px-5 sm:py-2 font-extrabold text-xs sm:text-base border-2 border-white whitespace-nowrap shadow-md">⬅️ Atlas</button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-2 sm:px-3.5 py-1 sm:py-1.5 flex items-center gap-1 sm:gap-1.5 shadow-md border-2 border-emerald-200 min-h-[28px] sm:min-h-[40px] flex-wrap"></div>
+        </div>
+
+        <!-- Scrollable Case Play Area -->
+        <div class="relative flex-1 min-h-0 flex flex-col items-center justify-start px-3 pt-1 pb-12 sm:p-5 scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
+            <div class="flex flex-col items-center justify-center w-full relative shrink-0 max-w-3xl mx-auto">
+                <div class="flex flex-wrap items-center justify-center gap-1.5 mb-2">
+                    <span id="concept-badge" class="bg-emerald-900 text-emerald-50 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm border border-emerald-700">
+                        Concept 1
+                    </span>
+                    <span id="solo-badge" class="bg-fuchsia-950 text-fuchsia-50 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm border border-fuchsia-800">
+                        SOLO Multistructural
+                    </span>
+                </div>
+
+                <!-- Case Brief Box (Crisp Editorial Border, Click to Replay Read-Aloud) -->
+                <div id="instruction-box" class="case-brief-card bg-white/95 p-4 sm:p-7 rounded-2xl sm:rounded-3xl shadow-lg border-2 sm:border-4 border-teal-200 text-center w-full mb-5 sm:mb-6 transition-all duration-300 z-20 cursor-pointer" title="Tap to replay case brief">
+                    <p id="level-instruction" class="text-base sm:text-xl md:text-2xl font-bold text-slate-900 leading-snug serif-heading"></p>
+                </div>
+
+                <!-- Wildlife Companion + Concept Visual Motif -->
+                <div class="flex items-center justify-center gap-4 sm:gap-7 my-1">
+                    <div id="level-character" class="z-10 transform scale-90 sm:scale-105 origin-bottom filter drop-shadow-lg"></div>
+                    <div id="level-visual" class="bg-white/95 p-3.5 sm:p-5 rounded-2xl shadow-md border-2 sm:border-4 border-emerald-200/80 text-slate-800 text-center flex items-center justify-center min-w-[78px] min-h-[78px] sm:min-w-[104px] sm:min-h-[104px] transition-transform duration-200 animate-canopy-glow"></div>
+                </div>
+
+                <!-- Rule 2: Dual-Coded Germane Feedback Banner (Analytical Hint on error / Principle Synthesis on success) -->
+                <div id="field-clue-banner" class="hidden w-full mt-3 mb-1 rounded-2xl border-2 px-4 py-3 text-left shadow-sm transition-all duration-300" role="status" aria-live="polite">
+                    <div id="field-clue-label" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider mb-1"></div>
+                    <p id="field-clue-text" class="text-sm sm:text-base font-semibold leading-snug"></p>
+                </div>
+            </div>
+
+            <!-- Answer Option Cards + 1-Tap Accessibility Read-Aloud Buttons -->
+            <div id="level-options" class="flex flex-col w-full max-w-3xl gap-3 sm:gap-4 shrink-0 mt-3 px-0.5 sm:px-2"></div>
+
+            <!-- QA Phase 6 Standard: Explicit 45svh bottom scroll cushion -->
+            <div class="w-full h-[45svh] shrink-0 pointer-events-none flex items-start justify-center pt-6">
+                <span class="text-xs sm:text-sm font-semibold text-emerald-900/75 bg-white/85 px-4 py-1.5 rounded-full border border-emerald-200/80 shadow-sm">
+                    🌿 Swipe up or down to compare all three analytical decisions
+                </span>
+            </div>
+        </div>
+
+        <!-- Inter-Case Transition Overlay -->
+        <div id="loading-overlay" class="absolute inset-0 bg-emerald-950/75 backdrop-blur-md z-[55] hidden flex-col items-center justify-center transition-opacity duration-300 opacity-0 pointer-events-auto">
+            <div class="w-16 h-16 rounded-full border-4 border-emerald-300/30 border-t-emerald-300 animate-spin mb-5"></div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-emerald-50 bg-emerald-900/90 px-7 py-3.5 rounded-2xl shadow-xl border-2 border-emerald-400/60 serif-heading">Loading Next Case Brief...</h3>
+        </div>
+    </div>
+
+    <!-- MODULE COMPLETION MODAL -->
+    <div id="modal-success" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-9 rounded-3xl shadow-2xl border-2 sm:border-4 border-emerald-500 text-center max-w-md w-full transform transition-transform scale-90 relative overflow-hidden" id="success-box">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-700 via-teal-600 to-fuchsia-900"></div>
+            <div class="text-5xl sm:text-6xl mb-3 mt-1">🌿</div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-emerald-900 mb-2.5 serif-heading" id="success-title">Ka pai! Module Verified</h2>
+            <p class="text-base sm:text-lg font-semibold text-slate-700 mb-6 leading-relaxed" id="success-msg">All five case decisions in this module have been analysed and verified. The next stage is now unlocked.</p>
+            <button id="btn-next" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-lg sm:text-xl py-3.5 px-7 rounded-2xl border-2 border-white w-full shadow-md">Return to Atlas</button>
+        </div>
+    </div>
+
+    <!-- FINALE MODAL (Flagship Kererū SVG) -->
+    <div id="modal-finale" class="absolute inset-0 bg-slate-900/75 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-9 rounded-3xl shadow-2xl border-2 sm:border-4 border-fuchsia-900/80 text-center max-w-lg w-full transform transition-transform scale-90 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 canopy-grid opacity-45 pointer-events-none"></div>
+            <div class="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-r from-emerald-700 via-teal-600 to-fuchsia-900"></div>
+            <div id="finale-kereru-emblem" class="flex justify-center mt-2 mb-3 relative z-10"></div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-teal-700 to-fuchsia-900 pt-1.5 pb-0.5 mb-2.5 relative z-10 serif-heading">Tino Pai Rawa Atu!</h2>
+            <p class="text-base sm:text-lg font-semibold text-slate-700 mb-6 relative z-10 leading-relaxed">You have completed all 50 senior-secondary case briefs in Kererū's Advanced Tourism &amp; Eco-Conservation Journey—demonstrating analytical stewardship across Aotearoa's ecosystems, communities, and tikanga.</p>
+            <button id="btn-restart" class="game-btn bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-lg sm:text-xl py-3.5 px-7 rounded-2xl border-2 border-white w-full shadow-lg relative z-10">Reset Expedition</button>
+        </div>
+    </div>
+
+    <!-- EDUCATOR NOTES MODAL (CLT, Expertise Reversal, Guidance Fading, SOLO Citations + Voice & Auto-Read Controls) -->
+    <div id="modal-educator" class="absolute inset-0 bg-slate-900/65 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-5 sm:p-8 rounded-3xl shadow-2xl border-2 sm:border-4 border-fuchsia-900/70 max-w-3xl w-full transform transition-transform scale-90 max-h-[90vh] scroll-area relative" id="educator-box">
+            <h2 class="text-2xl sm:text-3xl font-bold text-emerald-900 mb-4 text-center serif-heading">Educator Notes: Cognitive Load Theory, SOLO Taxonomy &amp; Senior Secondary Design</h2>
+            <div class="text-slate-800 space-y-4 mb-6 text-sm sm:text-base font-medium leading-relaxed">
+                <p><strong>Kererū's Advanced Tourism &amp; Eco-Conservation Journey</strong> is engineered for <strong>15-to-18-year-old senior secondary learners (NZ Curriculum Levels 6–8 / Years 11–13)</strong>, aligned with NCEA Levels 1–3 and Aotearoa New Zealand's staged transition toward the Year 11 Foundational Award (2028), NZCE (2029), and NZACE (2030).</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>High Element Interactivity &amp; Expertise Reversal Avoidance:</strong> Following Kalyuga et al. (2003), elementary recall prompts and absurd distractors are eliminated. Every case brief presents 3 to 5 interacting ecological, economic, or cultural variables with two sophisticated, partially-true misconceptions.</li>
+                    <li><strong>Guidance Fading &amp; SOLO Progression:</strong> Modules progress systematically from <em>SOLO Multistructural (Achieved, Modules 1–2)</em> to <em>SOLO Relational (Merit, Modules 3–8)</em> and <em>SOLO Extended Abstract (Excellence, Modules 9–10)</em>, pairing wrong selections with diagnostic <strong>Analytical Hints</strong> and right selections with collegial <strong>Principle Syntheses</strong>.</li>
+                    <li><strong>Decoupled Audio &amp; Pure English Equivalent Read-Aloud:</strong> Background ambient music (<code>🎵</code>, 92 BPM, off by default) is decoupled from subtle UI sound effects (<code>🔔</code>, on by default). Authentic macron-verified Te Reo Māori kupu remain visible on screen for cultural literacy while read-aloud audio speaks 100% continuous English equivalents (including <em>Kererū</em> → <em>New Zealand wood pigeon</em>) in a single uninterrupted voice.</li>
+                </ul>
+
+                <!-- Voice Engine & Auto-Read Controls -->
+                <div class="bg-teal-50/80 border-2 border-teal-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-extrabold text-teal-950 uppercase tracking-wider text-xs">🔊 Read-Aloud Engine (100% Pure English Audio)</span>
+                        <span id="active-voice-badge" class="text-xs font-bold bg-white text-teal-900 px-2.5 py-0.5 rounded-full border border-teal-300">Detecting voices...</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <select id="voice-select" class="flex-1 bg-white border-2 border-teal-300 rounded-xl px-3 py-2 text-sm font-bold text-slate-800 focus:outline-none focus:border-emerald-700">
+                            <option value="">Auto-select best NZ / AU / UK woman's voice</option>
+                        </select>
+                        <button type="button" id="btn-test-voice" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm px-4 py-2 rounded-xl border-2 border-white shadow-sm whitespace-nowrap">
+                            🔊 Test Read-Aloud
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-teal-200/80">
+                        <div>
+                            <div class="text-xs font-extrabold text-teal-950 uppercase tracking-wider">Question Auto-Read (Redundancy Control)</div>
+                            <p class="text-xs text-slate-600">On by default for accessibility. Fluent silent readers may toggle off to reduce Kalyuga's Redundancy Effect while retaining 1-tap option read-aloud.</p>
+                        </div>
+                        <button type="button" id="btn-toggle-autoread" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl border-2 border-white shadow-sm whitespace-nowrap">
+                            Auto-Read: On
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mandatory Peer-Reviewed Citations -->
+                <div class="bg-emerald-50/80 border-2 border-emerald-200 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5">
+                    <div class="font-extrabold text-emerald-950 uppercase tracking-wider text-xs mb-1">Peer-Reviewed Academic Framework</div>
+                    <p><strong>Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019).</strong> Cognitive Architecture and Instructional Design: 20 Years Later. <em>Educational Psychology Review</em>, 31(2), 261–292.</p>
+                    <p><strong>Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (1998).</strong> Cognitive Architecture and Instructional Design. <em>Educational Psychology Review</em>, 10(3), 251–296.</p>
+                    <p><strong>Sweller, J. (1988).</strong> Cognitive Load During Problem Solving: Effects on Learning. <em>Cognitive Science</em>, 12(2), 257–285.</p>
+                    <p><strong>Kalyuga, S., Ayres, P., Chandler, P., &amp; Sweller, J. (2003).</strong> The Expertise Reversal Effect. <em>Educational Psychologist</em>, 38(1), 23–31.</p>
+                    <p><strong>Renkl, A., &amp; Atkinson, R. K. (2003).</strong> Structuring the Transition From Example Study to Problem Solving in Cognitive Skill Acquisition: A Cognitive Load Perspective. <em>Educational Psychologist</em>, 38(1), 15–22.</p>
+                    <p><strong>Biggs, J. B., &amp; Collis, K. F. (1982).</strong> <em>Evaluating the Quality of Learning: The SOLO Taxonomy (Structure of the Observed Learning Outcome)</em>. Academic Press.</p>
+                </div>
+            </div>
+            <button id="btn-close-educator" class="game-btn bg-fuchsia-900 hover:bg-fuchsia-800 text-white font-extrabold text-lg sm:text-xl py-3 px-7 rounded-2xl border-2 border-white w-full text-center shadow-md">Return to Expedition</button>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. STATE, TIMERS & SENIOR SECONDARY SPEECH PACING
+        // =========================================================================
+        const GameState = {
+            unlockedLevel: 1,
+            currentLevelObj: null,
+            currentScreen: 'hub',
+            currentQuestionIndex: 0,
+            isTransitioning: false,
+            autoReadQuestions: true,
+            qaUnlocked: false
+        };
+
+        // Tracked transition timers cleared cleanly on navigation/reset
+        let levelTransitionTimer = null;
+        let loadingFadeTimer = null;
+
+        // Rule 4: Senior Secondary Cadence (1.04x Normal / 0.92x Steady / 1.18x Brisk)
+        const SpeechPacing = {
+            modes: [
+                { rate: 1.04, pauseMs: 220, label: 'Normal', icon: '🐇', title: 'Voice Speed: Normal 1.04x (Senior Secondary Default)' },
+                { rate: 0.92, pauseMs: 320, label: 'Steady', icon: '🐢', title: 'Voice Speed: Steady 0.92x (Dense Technical Briefs)' },
+                { rate: 1.18, pauseMs: 170, label: 'Brisk', icon: '⚡', title: 'Voice Speed: Brisk 1.18x (Rapid Fluent Review)' }
+            ],
+            currentIndex: 0,
+            get current() { return this.modes[this.currentIndex]; },
+            cycle() {
+                this.currentIndex = (this.currentIndex + 1) % this.modes.length;
+                return this.current;
+            }
+        };
+
+        // Rule 5: Unbiased Fisher-Yates Array Shuffle
+        function shuffleArray(items) {
+            const arr = [...items];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // =========================================================================
+        // 2. DECOUPLED & HARDENED TONE.JS AUDIO ENGINE (MUSIC OFF / SFX ON)
+        // =========================================================================
+        const SoundManager = {
+            isMusicPlaying: false,
+            isSfxEnabled: true,
+            initialized: false,
+            bgMusic: null,
+            bgParts: [],
+            uiSynth: null,
+            fxSynth: null,
+            errorSynth: null,
+
+            async ensureAudioReady() {
+                try {
+                    if (typeof Tone === 'undefined') return false;
+                    if (Tone.context && Tone.context.state !== 'running') {
+                        await Tone.start();
+                    }
+                    if (!this.initialized) {
+                        this.init();
+                    }
+                    return this.initialized;
+                } catch (err) {
+                    console.warn("Audio context unavailable:", err);
+                    return false;
+                }
+            },
+
+            init() {
+                if (this.initialized || typeof Tone === 'undefined') return;
+                try {
+                    this.uiSynth = new Tone.Synth({
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.008, decay: 0.08, sustain: 0, release: 0.08 }
+                    }).toDestination();
+                    this.uiSynth.volume.value = -16;
+
+                    this.fxSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "triangle" },
+                        envelope: { attack: 0.03, decay: 0.28, sustain: 0.16, release: 0.85 }
+                    }).toDestination();
+                    this.fxSynth.volume.value = -13;
+
+                    this.errorSynth = new Tone.MembraneSynth({
+                        pitchDecay: 0.04, octaves: 1.8,
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.01, decay: 0.24, sustain: 0, release: 0.18 }
+                    }).toDestination();
+                    this.errorSynth.volume.value = -12;
+
+                    this.bgMusic = new Tone.Synth({
+                        oscillator: { type: "triangle" },
+                        envelope: { attack: 0.25, decay: 0.35, sustain: 0.22, release: 1.1 }
+                    }).toDestination();
+                    this.bgMusic.volume.value = -27;
+
+                    const melodies = [
+                        [{ time: "0:0:0", note: "C4", dur: "4n" }, { time: "0:1:0", note: "G4", dur: "4n" }, { time: "0:2:0", note: "E4", dur: "2n" }],
+                        [{ time: "0:0:0", note: "D4", dur: "4n" }, { time: "0:1:0", note: "A4", dur: "4n" }, { time: "0:2:0", note: "F4", dur: "2n" }]
+                    ];
+
+                    this.bgParts = melodies.map(mel => {
+                        const part = new Tone.Part((time, value) => {
+                            try {
+                                this.bgMusic.triggerAttackRelease(value.note, value.dur, time);
+                            } catch (_) {}
+                        }, mel);
+                        part.loop = true;
+                        part.loopEnd = "1m";
+                        return part;
+                    });
+
+                    Tone.Transport.loop = true;
+                    Tone.Transport.loopEnd = "8m";
+                    this.bgParts[0].start("0m").stop("4m");
+                    this.bgParts[1].start("4m").stop("8m");
+                    Tone.Transport.bpm.value = 92;
+                    this.initialized = true;
+                } catch (err) {
+                    console.warn("Tone.js init skipped:", err);
+                }
+            },
+
+            async playClick() {
+                if (!this.isSfxEnabled) return;
+                try {
+                    const ready = await this.ensureAudioReady();
+                    if (ready && this.uiSynth) {
+                        this.uiSynth.triggerAttackRelease("A5", "32n");
+                    }
+                } catch (_) {}
+            },
+
+            async playSuccess() {
+                if (!this.isSfxEnabled) return;
+                try {
+                    const ready = await this.ensureAudioReady();
+                    if (ready && this.fxSynth) {
+                        const now = Tone.now();
+                        this.fxSynth.triggerAttackRelease(["D4", "F#4", "A4", "D5"], "8n", now);
+                    }
+                } catch (_) {}
+            },
+
+            async playError() {
+                if (!this.isSfxEnabled) return;
+                try {
+                    const ready = await this.ensureAudioReady();
+                    if (ready && this.errorSynth) {
+                        this.errorSynth.triggerAttackRelease("C2", "8n");
+                    }
+                } catch (_) {}
+            },
+
+            async toggleMusic() {
+                try {
+                    const ready = await this.ensureAudioReady();
+                    if (!ready) return;
+                    const btn = document.getElementById('btn-music');
+                    if (this.isMusicPlaying) {
+                        Tone.Transport.pause();
+                        this.isMusicPlaying = false;
+                        if (btn) {
+                            btn.classList.remove('bg-emerald-700', 'hover:bg-emerald-600');
+                            btn.classList.add('bg-slate-500', 'hover:bg-slate-600');
+                            btn.title = "Background Ambient Music: Off (Tap to toggle)";
+                        }
+                    } else {
+                        Tone.Transport.start();
+                        this.isMusicPlaying = true;
+                        if (btn) {
+                            btn.classList.remove('bg-slate-500', 'hover:bg-slate-600');
+                            btn.classList.add('bg-emerald-700', 'hover:bg-emerald-600');
+                            btn.title = "Background Ambient Music: On (Tap to pause)";
+                        }
+                    }
+                } catch (err) {
+                    console.warn("Toggle music failed:", err);
+                }
+            },
+
+            toggleSfx() {
+                this.isSfxEnabled = !this.isSfxEnabled;
+                const btn = document.getElementById('btn-sfx');
+                if (btn) {
+                    if (this.isSfxEnabled) {
+                        btn.innerText = '🔔';
+                        btn.classList.remove('bg-slate-500', 'hover:bg-slate-600');
+                        btn.classList.add('bg-emerald-700', 'hover:bg-emerald-600');
+                        btn.title = "Interactive Sound Effects: On (Tap to mute)";
+                        this.playClick();
+                    } else {
+                        btn.innerText = '🔕';
+                        btn.classList.remove('bg-emerald-700', 'hover:bg-emerald-600');
+                        btn.classList.add('bg-slate-500', 'hover:bg-slate-600');
+                        btn.title = "Interactive Sound Effects: Muted (Tap to enable)";
+                    }
+                }
+            }
+        };
+
+        // =========================================================================
+        // 3. SINGLE-VOICE AOTEAROA RANKER & 100% PURE ENGLISH AUDIO SANITISER
+        // =========================================================================
+        let currentVoice = null;
+        let selectedVoiceURI = '';
+
+        function guessVoiceGender(voice) {
+            if (!voice || !voice.name) return 'unknown';
+            const n = voice.name.toLowerCase().trim();
+            if (/\bfemale\b|\bwoman\b|\bgirl\b/.test(n)) return 'female';
+            if (/\bmale\b|\bman\b|\bboy\b/.test(n)) return 'male';
+            if (n === 'google us english') return 'female';
+
+            const maleHints = [
+                'mitchell', 'daniel', 'gordon', 'ryan', 'guy', 'david', 'mark', 'alex', 'george', 'james',
+                'oliver', 'thomas', 'arthur', 'william', 'christopher', 'eric', 'roger', 'steffan', 'tony',
+                'brian', 'matthew', 'liam', 'eddy', 'reed', 'rocko', 'grandpa', 'albert', 'fred', 'ralph'
+            ];
+            const femaleHints = [
+                'molly', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'hazel', 'susan', 'zira', 'catherine',
+                'karen', 'samantha', 'martha', 'serena', 'stephanie', 'moira', 'fiona', 'tessa', 'victoria',
+                'kathy', 'zoe', 'ava', 'allison', 'nicky', 'emma', 'amy', 'claire', 'clara', 'mia', 'ana',
+                'michelle', 'maisie', 'freya', 'olivia'
+            ];
+
+            if (femaleHints.some(h => new RegExp(`(^|[^a-zA-Z])${h}([^a-zA-Z]|$)`).test(n))) return 'female';
+            if (maleHints.some(h => new RegExp(`(^|[^a-zA-Z])${h}([^a-zA-Z]|$)`).test(n))) return 'male';
+            return 'unknown';
+        }
+
+        // Rule 4 Voice Ranking: en-NZ (+100) -> en-AU (+80) -> en-GB (+65) -> en-IE/ZA (+50) -> en-US (+30)
+        // Preferred female (+35), female/natural/neural/online (+20), explicit male penalty (-35)
+        function scoreVoiceForAotearoa(voice) {
+            const lang = (voice.lang || '').replace('_', '-').toLowerCase();
+            const name = (voice.name || '').toLowerCase();
+            let score = 0;
+
+            if (lang.startsWith('en-nz')) score += 100;
+            else if (lang.startsWith('en-au')) score += 80;
+            else if (lang.startsWith('en-gb')) score += 65;
+            else if (lang.startsWith('en-ie') || lang.startsWith('en-za')) score += 50;
+            else if (lang.startsWith('en-us')) score += 30;
+            else if (lang.startsWith('en')) score += 15;
+            else return -1;
+
+            const gender = guessVoiceGender(voice);
+            if (gender === 'female') score += 35;
+            else if (gender === 'male') score -= 35;
+
+            if (/\bfemale\b|\bnatural\b|\bneural\b|\bonline\b/.test(name)) score += 20;
+            if (name.includes('molly') || name.includes('aria') || name.includes('sonia') || name.includes('natasha')) score += 10;
+            if (name.includes('google') || name.includes('karen') || name.includes('catherine') || name.includes('hazel') || name.includes('samantha')) score += 6;
+
+            return score;
+        }
+
+        function updateVoiceUI(englishVoices) {
+            const badge = document.getElementById('active-voice-badge');
+            const select = document.getElementById('voice-select');
+            if (badge) {
+                badge.innerText = currentVoice
+                    ? `${currentVoice.name} (${currentVoice.lang})`
+                    : 'Default Browser Voice';
+            }
+            if (select && englishVoices.length) {
+                const prevVal = selectedVoiceURI;
+                select.innerHTML = '<option value="">Auto-select best NZ / AU / UK woman\'s voice</option>';
+                englishVoices.forEach(v => {
+                    const opt = document.createElement('option');
+                    opt.value = v.voiceURI;
+                    const tag = v.lang.replace('_', '-').toLowerCase().startsWith('en-nz') ? '★ NZ • ' : '';
+                    const gTag = guessVoiceGender(v) === 'female' ? '♀ ' : '';
+                    opt.textContent = `${tag}${gTag}${v.name} (${v.lang})`;
+                    if (prevVal && v.voiceURI === prevVal) opt.selected = true;
+                    select.appendChild(opt);
+                });
+            }
+        }
+
+        function loadVoices() {
+            try {
+                if (!('speechSynthesis' in window)) return;
+                const voices = window.speechSynthesis.getVoices() || [];
+                if (!voices.length) return;
+
+                const englishVoices = voices
+                    .filter(v => scoreVoiceForAotearoa(v) >= 0)
+                    .sort((a, b) => scoreVoiceForAotearoa(b) - scoreVoiceForAotearoa(a));
+
+                if (selectedVoiceURI) {
+                    const manual = englishVoices.find(v => v.voiceURI === selectedVoiceURI);
+                    currentVoice = manual || englishVoices[0] || voices.find(v => (v.lang || '').toLowerCase().startsWith('en')) || null;
+                } else {
+                    currentVoice = englishVoices[0] || voices.find(v => (v.lang || '').toLowerCase().startsWith('en')) || null;
+                }
+
+                updateVoiceUI(englishVoices);
+            } catch (err) {
+                console.warn("Voice loading skipped:", err);
+            }
+        }
+
+        try {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+                loadVoices();
+            }
+        } catch (_) {}
+
+        // Rule 4: 100% Pure English Equivalent Spoken Map — Zero Exceptions (including Kererū -> New Zealand wood pigeon)
+        const englishSpokenMap = {
+            "Kererū's Advanced Tourism & Eco-Conservation Journey": "the New Zealand wood pigeon's Advanced Tourism and Eco-Conservation Journey",
+            "Kererū's Advanced Tourism and Eco-Conservation Journey": "the New Zealand wood pigeon's Advanced Tourism and Eco-Conservation Journey",
+            "Join Kererū": "Join the New Zealand wood pigeon",
+            "Kererū's": "the New Zealand wood pigeon's",
+            "Kererū are": "New Zealand wood pigeons are",
+            "rebounding Kererū": "rebounding New Zealand wood pigeons",
+            "Tūī, Kākā, and Kererū": "native songbirds, forest parrots, and wood pigeons",
+            "Aotearoa New Zealand": "New Zealand",
+            "Tino Pai Rawa Atu": "Outstanding work",
+            "authentic Te Reo Māori": "authentic indigenous language terms",
+            "Te Reo Māori": "the indigenous language",
+            "Kā Roimata o Hine Hukatere (Franz Josef)": "Franz Josef Glacier",
+            "karanga, whaikōrero, waiata, hongi, and shared kai": "ceremonial calling, speeches, song, traditional greeting, and shared food",
+            "tapu (outsider) to noa (welcomed)": "formal outsider status to welcomed guest status",
+            "from tapu to noa": "from formal outsider status to welcomed guest status",
+            "Taupō Volcanic Zone": "Central North Island Volcanic Zone",
+            "Tongariro and Aoraki": "sacred alpine peaks",
+            "Tongariro or Aoraki": "sacred alpine peaks",
+            "Aoraki and Tongariro": "Mount Cook and Tongariro alpine peaks",
+            "Rotorua and Taupō": "the central North Island geothermal district",
+            "Whenua Hou (Codfish Island)": "Codfish Island",
+            "Whenua Hou": "Codfish Island",
+            "Pīwakawaka (fantail)": "native fantail",
+            "Pīwakawaka (fantails)": "native fantails",
+            "Kōwhai and harakeke (flax)": "native flowering trees and coastal flax",
+            "kōwhai and harakeke": "native flowering trees and coastal flax",
+            "mānuka and kānuka": "native tea tree and nurse shrubs",
+            "rimu and tōtara": "tall native forest podocarps",
+            "tawa, taraire, miro, and karaka": "large-seeded native canopy trees",
+            "harakeke (flax)": "native flax",
+            "silver fern (ponga)": "native silver fern",
+            "Silver Fern (Ponga)": "Native Silver Fern",
+            "formal welcome (pōwhiri)": "formal traditional welcome",
+            "pōwhiri protocol": "formal welcome protocol",
+            "Pōwhiri tikanga": "formal welcome protocol",
+            "a Marae": "a traditional meeting ground",
+            "the Marae": "the traditional meeting ground",
+            "Marae protocols": "traditional meeting ground protocols",
+            "Mātauranga Māori": "indigenous ecological knowledge",
+            "Mātauranga": "indigenous knowledge",
+            "Tino Rangatiratanga": "self-determination",
+            "Te Tiriti partnership": "Treaty of Waitangi partnership",
+            "Te Tiriti": "Treaty of Waitangi",
+            "Ngāi Tahu": "South Island tribal",
+            "local mana whenua": "local tribal guardians",
+            "mana whenua": "tribal guardians",
+            "Tangata Whenua": "indigenous people of the land",
+            "Te Ao Māori": "the indigenous worldview",
+            "Māori-led": "indigenous-led",
+            "iwi-owned": "tribally owned",
+            "hapū-owned": "sub-tribe-owned",
+            "hapū-guided": "indigenous-guided",
+            "iwi mana": "tribal authority and dignity",
+            "Māori or New Zealand": "indigenous or local New Zealand",
+            "Māori and non-Māori": "indigenous and local",
+            "iwi and hapū": "tribal and sub-tribal communities",
+            "local iwi": "local tribal authorities",
+            "Kauri dieback": "ancient conifer root disease",
+            "A mature Kauri": "A mature ancient conifer",
+            "one ancient Kauri": "one ancient native conifer",
+            "Kauri trees": "ancient native conifers",
+            "Kauri crowns": "ancient conifer crowns",
+            "giant Kauri": "ancient native conifers",
+            "Giant Kauri": "Ancient native conifers",
+            "mature Kauri": "mature ancient conifers",
+            "a Kauri forest": "an ancient native conifer forest",
+            "Kauri roots": "ancient conifer roots",
+            "Kauri ecosystems": "ancient conifer ecosystems",
+            "Kauri stands": "ancient conifer stands",
+            "ancient Kauri": "ancient native conifers",
+            "Ancient Kauri": "Ancient native conifers",
+            "single Kauri": "single ancient native conifer",
+            "Kauri": "ancient native conifers",
+            "Giant Wētā": "Giant native bush crickets",
+            "giant Wētā": "giant native bush crickets",
+            "endemic Wētā": "endemic native bush crickets",
+            "Wētā": "native bush crickets",
+            "critically endangered Kākāpō": "critically endangered native ground parrots",
+            "Kākāpō Recovery Programme": "endangered ground parrot recovery programme",
+            "Kākāpō": "native ground parrots",
+            "Kākā": "native forest parrots",
+            "Kererū": "New Zealand wood pigeon",
+            "Pīwakawaka": "native fantails",
+            "Pūkeko": "native swamp hens",
+            "Tūī": "native nectar-feeding songbirds",
+            "Korimako": "native bellbirds",
+            "Tuatara metabolism": "reptile metabolism",
+            "Tuatara": "ancient native reptiles",
+            "Kea intelligence": "alpine parrot intelligence",
+            "Kea mortality": "alpine parrot mortality",
+            "Kea": "alpine mountain parrots",
+            "Kiwi": "flightless nocturnal native birds",
+            "Takahē nests": "flightless alpine rail nests",
+            "Takahē": "flightless alpine rails",
+            "Whio": "native blue ducks",
+            "Ruru": "native forest owls",
+            "Kekeno": "New Zealand fur seals",
+            "Kororā": "little blue penguins",
+            "moa": "extinct giant flightless birds",
+            "customary rāhui": "customary ecological restriction",
+            "Wāhi Tapu": "sacred cultural sites",
+            "wāhi tapu": "sacred cultural sites",
+            "Tapu": "sacred",
+            "tapu": "sacred",
+            "Rāhui": "ecological restriction",
+            "rāhui": "ecological restriction",
+            "Kaitiakitanga": "intergenerational environmental guardianship",
+            "kaitiakitanga": "intergenerational environmental guardianship",
+            "Kaitiaki": "Environmental Guardian",
+            "kaitiaki": "environmental guardian",
+            "Manaakitanga": "reciprocal hospitality and care",
+            "manaakitanga": "reciprocal hospitality and care",
+            "Whakapapa": "genealogical interconnection",
+            "whakapapa": "genealogical interconnection",
+            "Tikanga": "customary cultural protocols",
+            "tikanga": "customary cultural protocols",
+            "Pūrākau": "ancestral narratives",
+            "pūrākau": "ancestral narratives",
+            "Pōwhiri": "formal welcome",
+            "pōwhiri": "formal welcome",
+            "Wharenui": "ancestral meeting house",
+            "wharenui": "ancestral meeting house",
+            "Marae": "traditional meeting ground",
+            "Mauri": "ecological life force",
+            "mauri": "ecological life force",
+            "Mana": "integrity and authority",
+            "mana": "integrity and authority",
+            "Pounamu": "New Zealand greenstone",
+            "pounamu": "New Zealand greenstone",
+            "Taonga": "ecological treasures",
+            "taonga": "ecological treasures",
+            "Papatūānuku": "the Earth Mother",
+            "Mānuka": "native tea tree",
+            "mānuka": "native tea tree",
+            "Kānuka": "native nurse trees",
+            "kānuka": "native nurse trees",
+            "Tōtara": "tall native podocarps",
+            "tōtara": "tall native podocarps",
+            "Rimu": "tall native podocarps",
+            "rimu": "tall native podocarps",
+            "Tawa": "large-seeded canopy trees",
+            "tawa": "large-seeded canopy trees",
+            "Taraire": "broadleaf canopy trees",
+            "taraire": "broadleaf canopy trees",
+            "Karaka": "large-seeded coastal trees",
+            "karaka": "large-seeded coastal trees",
+            "Miro": "native berry trees",
+            "miro": "native berry trees",
+            "Kōwhai": "native yellow-flowering trees",
+            "kōwhai": "native yellow-flowering trees",
+            "Harakeke": "native coastal flax",
+            "harakeke": "native coastal flax",
+            "Ponga": "silver tree fern",
+            "ponga": "silver tree fern",
+            "Whānau": "extended family",
+            "whānau": "extended family",
+            "Iwi": "tribal communities",
+            "iwi": "tribal communities",
+            "Hapū": "sub-tribal communities",
+            "hapū": "sub-tribal communities",
+            "Rohe": "ancestral territory",
+            "rohe": "ancestral territory",
+            "Tongariro": "the volcanic alpine park",
+            "Aoraki": "Mount Cook",
+            "4WD": "four-wheel drive",
+            "waka": "voyaging canoes",
+            "karanga": "ceremonial call",
+            "whaikōrero": "formal speeches",
+            "waiata": "song",
+            "hongi": "traditional greeting",
+            "kai": "shared food",
+            "noa": "welcomed",
+            "Aotearoa": "New Zealand",
+            "Māori": "indigenous",
+            "Kia ora": "Hello",
+            "Ka pai": "Well done",
+            "Tino pai": "Excellent work",
+            "Mīharo": "Remarkable"
+        };
+
+        const sortedSpokenEntries = Object.entries(englishSpokenMap).sort((a, b) => b[0].length - a[0].length);
+
+        function sanitizeForSpeech(text) {
+            if (!text) return "";
+            let safeText = String(text);
+
+            // Normalise curly quotes & apostrophes before regex processing
+            safeText = safeText.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+
+            // Expand numeric unit abbreviations cleanly (e.g., "6,000 mm" -> "6,000 millimetres")
+            safeText = safeText.replace(/(\d)\s*mm\b/g, "$1 millimetres");
+
+            // Replace & with 'and' for natural rhythm
+            safeText = safeText.replace(/\s*&\s*/g, " and ");
+
+            // Longest-key-first Pure English Equivalent substitution
+            for (const [key, value] of sortedSpokenEntries) {
+                const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                safeText = safeText.replace(
+                    new RegExp(`(^|[^a-zA-ZāēīōūĀĒĪŌŪ])(${escapedKey})(?=[^a-zA-ZāēīōūĀĒĪŌŪ]|$)`, "gi"),
+                    `$1${value}`
+                );
+            }
+
+            // Parenthetical acronym deduplication (e.g., "Department of Conservation (DOC)" -> "Department of Conservation")
+            safeText = safeText.replace(/\s*\([A-Z0-9-]{2,8}\)/g, "");
+
+            // Normalize dashes and slashes into clean spoken pauses
+            safeText = safeText.replace(/\s*[—–]\s*/g, ", ");
+            safeText = safeText.replace(/\s*\/\s*/g, " or ");
+
+            // Strip decorative single quotes wrapping words while preserving apostrophes/contractions
+            safeText = safeText.replace(/(^|[^a-zA-Z])'([^']+)'(?=[^a-zA-Z]|$)/g, "$1$2");
+
+            // Duplicate article cleanup (e.g., "the the" -> "the")
+            safeText = safeText.replace(/\bthe\s+the\b/gi, "the");
+            safeText = safeText.replace(/\ba\s+a\b/gi, "a");
+            safeText = safeText.replace(/\ban\s+an\b/gi, "an");
+
+            // Phonetic-aware a/an article cleanup
+            const hardUOrConsonantSound = /^(uni[a-z]*|use[a-z]*|eu[a-z]*|one\b|once\b|uk\b)/i;
+            const silentHOrVowelSound = /^(honest|hour|heir|herb|eco|endemic|ancient|inter|alpine|active|island|indigenous|offshore|over|under|urban|ocean|extinct|estuary)/i;
+
+            safeText = safeText.replace(/\b(a|an)\s+([a-zA-Z][a-zA-Z-]*)/gi, (match, article, nextWord) => {
+                const isUpper = article[0] === article[0].toUpperCase();
+                let wantsAn = /^[aeiou]/i.test(nextWord);
+                if (hardUOrConsonantSound.test(nextWord)) wantsAn = false;
+                if (silentHOrVowelSound.test(nextWord)) wantsAn = true;
+                const fixed = wantsAn ? (isUpper ? 'An' : 'an') : (isUpper ? 'A' : 'a');
+                return `${fixed} ${nextWord}`;
+            });
+
+            // Collapse stray extra whitespace
+            safeText = safeText.replace(/\s{2,}/g, " ");
+            return safeText.trim();
+        }
+
+        let activeUtterance = null;
+        let speechTimeout = null;
+        let speechFallbackTimer = null;
+        let currentSpeechSession = 0;
+
+        function clearTtsHighlights() {
+            document.querySelectorAll('.tts-active').forEach(el => el.classList.remove('tts-active'));
+        }
+
+        function stopSpeech() {
+            currentSpeechSession++;
+            if (speechTimeout) {
+                clearTimeout(speechTimeout);
+                speechTimeout = null;
+            }
+            if (speechFallbackTimer) {
+                clearTimeout(speechFallbackTimer);
+                speechFallbackTimer = null;
+            }
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            } catch (_) {}
+            clearTtsHighlights();
+            activeUtterance = null;
+        }
+
+        function speak(text, onEndCallback = null, highlightEl = null) {
+            if (!('speechSynthesis' in window)) {
+                if (typeof onEndCallback === 'function') setTimeout(onEndCallback, 1200);
+                return;
+            }
+
+            stopSpeech();
+            const sessionId = currentSpeechSession;
+
+            speechTimeout = setTimeout(() => {
+                if (sessionId !== currentSpeechSession) return;
+                if (!currentVoice) loadVoices();
+
+                try {
+                    if (window.speechSynthesis.paused) {
+                        window.speechSynthesis.resume();
+                    }
+                } catch (_) {}
+
+                const cleanText = sanitizeForSpeech(text);
+                const rawChunks = cleanText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanText];
+                const chunks = rawChunks.map(c => c.trim()).filter(Boolean);
+
+                const pacing = SpeechPacing.current;
+                let callbackFired = false;
+                const targetBox = highlightEl || (GameState.currentScreen === 'level' ? document.getElementById('instruction-box') : null);
+
+                const finishAll = () => {
+                    if (sessionId !== currentSpeechSession) return;
+                    if (speechFallbackTimer) {
+                        clearTimeout(speechFallbackTimer);
+                        speechFallbackTimer = null;
+                    }
+                    clearTtsHighlights();
+                    activeUtterance = null;
+                    if (!callbackFired && typeof onEndCallback === 'function') {
+                        callbackFired = true;
+                        onEndCallback();
+                    }
+                };
+
+                if (!chunks.length) {
+                    finishAll();
+                    return;
+                }
+
+                if (typeof onEndCallback === 'function') {
+                    const wordCount = cleanText.split(/\s+/).length;
+                    const msPerWord = Math.round(470 / pacing.rate);
+                    const totalPauseMs = Math.max(0, chunks.length - 1) * pacing.pauseMs;
+                    const estimatedDurationMs = Math.max(2600, wordCount * msPerWord + totalPauseMs + 1100);
+                    speechFallbackTimer = setTimeout(finishAll, estimatedDurationMs);
+                }
+
+                let chunkIndex = 0;
+                const speakNextChunk = () => {
+                    if (sessionId !== currentSpeechSession) return;
+                    if (chunkIndex >= chunks.length) {
+                        finishAll();
+                        return;
+                    }
+
+                    try {
+                        const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+                        activeUtterance = utterance;
+                        if (currentVoice) {
+                            utterance.voice = currentVoice;
+                            utterance.lang = currentVoice.lang;
+                        }
+
+                        utterance.rate = pacing.rate;
+                        utterance.pitch = 1.0;
+
+                        if (targetBox && chunkIndex === 0) {
+                            utterance.onstart = () => {
+                                if (sessionId === currentSpeechSession) targetBox.classList.add('tts-active');
+                            };
+                        }
+
+                        utterance.onend = () => {
+                            if (sessionId !== currentSpeechSession) return;
+                            chunkIndex++;
+                            if (chunkIndex < chunks.length) {
+                                speechTimeout = setTimeout(speakNextChunk, pacing.pauseMs);
+                            } else {
+                                finishAll();
+                            }
+                        };
+
+                        utterance.onerror = () => {
+                            if (sessionId !== currentSpeechSession) return;
+                            finishAll();
+                        };
+
+                        window.speechSynthesis.speak(utterance);
+                    } catch (err) {
+                        console.warn("Speech synthesis interrupted:", err);
+                        finishAll();
+                    }
+                };
+
+                speakNextChunk();
+            }, 45);
+        }
+
+        // =========================================================================
+        // 4. SENIOR SECONDARY DATASET: 10 MODULES / 50 CONCEPTS (NZC LEVELS 6–8)
+        //    Grounded in Sweller CLT, Expertise Reversal, Guidance Fading & SOLO
+        // =========================================================================
+        const levelsData = [
+            {
+                id: 1,
+                title: "Seed: Tourism Systems & Manaakitanga",
+                icon: "🌱",
+                soloTag: "SOLO Multistructural • Achieved",
+                subject: "Visitor Mobility, Governance & Kaitiakitanga (1–5)",
+                characterId: "svg-kereru",
+                questions: [
+                    {
+                        conceptId: 1,
+                        conceptTitle: "Boundary Conditions of Tourism",
+                        instruction: "A regional council models peak summer pressure on coastal wastewater and tracks. Three groups arrive in January: international holidaymakers staying ten days, seasonal orchard workers on six-month contracts, and returning university students shifting flats. Which classification accurately isolates tourist demand?",
+                        visualHTML: `<div>🧳</div>`,
+                        options: [
+                            "Temporary visitors travelling outside their usual environment for leisure, culture, or business without taking permanent local residence or employment",
+                            "Every non-ratepayer present in the district during January, regardless of whether they hold a local work contract or permanent lease",
+                            "Only overseas passport holders arriving by international air travel, excluding domestic New Zealanders holidaying from neighbouring regions"
+                        ],
+                        correctIndex: 0,
+                        hint: "Check the two boundary conditions used by Stats NZ and UN Tourism: duration/residence status and whether domestic visitors also count.",
+                        successMsg: "Correct. Tourism statistics track temporary mobility outside one's usual environment—including domestic travellers—while excluding permanent relocation or routine local employment."
+                    },
+                    {
+                        conceptId: 2,
+                        conceptTitle: "Operationalising Manaakitanga",
+                        instruction: "An iwi-owned eco-lodge faces pressure from luxury guests demanding late-night spotlighting of roosting native birds in a sensitive valley. Under authentic Manaakitanga, how must lodge managers reconcile guest expectations with ecological responsibility?",
+                        visualHTML: `<div>🤝</div>`,
+                        options: [
+                            "Uphold warm hospitality and cultural education while setting clear ecological boundaries that protect the mauri of the valley and community",
+                            "Accommodate the spotlighting request on a one-off basis so paying guests feel unconditional generosity and leave positive international reviews",
+                            "Suspend visitor interpretation entirely and enforce silent access bans without explaining the cultural or biological reasons behind them"
+                        ],
+                        correctIndex: 0,
+                        hint: "Examine whether true Manaakitanga ever elevates short-term customer appeasement above reciprocal care for hosts and land.",
+                        successMsg: "Precisely. Manaakitanga is reciprocal—uplifting the mana of guests through generous, informed hosting while safeguarding the ecological integrity of the host place."
+                    },
+                    {
+                        conceptId: 3,
+                        conceptTitle: "Tectonic Uplift & Microclimates",
+                        instruction: "Within 150 kilometres across the South Island, travellers pass from temperate rainforest receiving over 6,000 mm of annual rain to semi-arid inland basins receiving under 400 mm. Which interacting geographical drivers create this extreme gradient?",
+                        visualHTML: `<div>🏔️</div>`,
+                        options: [
+                            "Active convergence along the Pacific–Australian plate boundary lifted the Southern Alps perpendicular to moist westerly winds, creating an intense orographic rain shadow",
+                            "Cold Antarctic ocean currents freeze atmospheric moisture exclusively along the eastern coastline while warm tropical gyres heat the West Coast",
+                            "Historic clearance of lowland beech forest removed transpiration from central Otago, causing western air masses to reverse direction mid-island"
+                        ],
+                        correctIndex: 0,
+                        hint: "Connect the orientation of the uplifted alpine spine with prevailing Southern Ocean westerlies forcing air upward.",
+                        successMsg: "Well analysed. Tectonic uplift across the prevailing westerly airstream drives heavy orographic rainfall on the West Coast and a sharp rain shadow inland."
+                    },
+                    {
+                        conceptId: 4,
+                        conceptTitle: "The Nature-Tourism Paradox",
+                        instruction: "Aotearoa's export tourism earnings rely heavily on relatively intact wilderness, yet visitor concentration along iconic alpine tracks accelerates erosion, human waste loads, and wildlife disturbance. What strategic conclusion follows for destination planners?",
+                        visualHTML: `<div>⚖️</div>`,
+                        options: [
+                            "Ecological carrying capacity sets the non-negotiable ceiling for tourism growth; reinvesting visitor levies into conservation sustains the asset itself",
+                            "Maximising annual visitor arrivals should come first, because higher private hotel profits automatically fund track and predator recovery without policy rules",
+                            "Because natural landscapes self-repair within a single winter season, infrastructure investment should focus strictly on wider carparks and roads"
+                        ],
+                        correctIndex: 0,
+                        hint: "Distinguish between raw visitor volume and whether market revenue automatically offsets biophysical degradation without carrying-capacity limits.",
+                        successMsg: "Correct. Nature-based tourism depends on finite ecological capital; without carrying-capacity management and dedicated conservation funding, high volume erodes the core attraction."
+                    },
+                    {
+                        conceptId: 5,
+                        conceptTitle: "Kaitiakitanga vs. Preservationism",
+                        instruction: "A local catchment board debates two conservation philosophies for a degraded estuary: sealing it behind permanent fences prohibiting all human entry, or restoring shellfish beds alongside regulated community monitoring. How does Kaitiakitanga frame this choice?",
+                        visualHTML: `<div>🛡️</div>`,
+                        options: [
+                            "As active, intergenerational guardianship rooted in whakapapa—restoring ecological mauri while maintaining responsible, reciprocal human relationships with the place",
+                            "As strict fortress preservation that permanently severs people from natural landscapes so ecosystems evolve without any human presence",
+                            "As short-term commercial resource management focused primarily on maximising current recreational harvest quotas"
+                        ],
+                        correctIndex: 0,
+                        hint: "Contrast Western 'hands-off' fortress preservation with a worldview where people belong to the ecosystem and hold active duties of care.",
+                        successMsg: "Spot on. Kaitiakitanga integrates active restoration, intergenerational accountability, and reciprocal human-environment relationships rather than separating people from nature."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Seed: Biogeography & Interpretation",
+                icon: "🌿",
+                soloTag: "SOLO Multistructural • Achieved",
+                subject: "Flora, Fauna, Adaptations & Guiding (6–10)",
+                characterId: "svg-kiwi",
+                questions: [
+                    {
+                        conceptId: 6,
+                        conceptTitle: "Structural Diversity in Native Flora",
+                        instruction: "A Year 12 biology team surveys a regenerating lowland podocarp reserve to quantify native flora diversity, recording only tall canopy trees above ten metres. Why will their floristic dataset underestimate ecosystem resilience?",
+                        visualHTML: `<div>🌳</div>`,
+                        options: [
+                            "Flora encompasses every plant stratum—bryophytes, ferns, epiphytes, lianas, and understorey shrubs—which regulate humidity, nurse seedlings, and feed invertebrates",
+                            "Only flowering angiosperms reproduce sexually in New Zealand forests, so tall conifers contribute little to genetic diversity",
+                            "Canopy trees are classified as abiotic shelter rather than flora once their bark hosts native mosses and lichens"
+                        ],
+                        correctIndex: 0,
+                        hint: "Consider which structural plant layers below the upper canopy were omitted by a ten-metre height cutoff.",
+                        successMsg: "Correct. A valid floristic survey captures multi-tiered plant assemblages—from bryophytes and ferns to canopy emergents—because each stratum performs distinct microclimate and habitat roles."
+                    },
+                    {
+                        conceptId: 7,
+                        conceptTitle: "Taxonomic Breadth of Native Fauna",
+                        instruction: "An eco-sanctuary promotes a 40% increase in native bird counts as proof of complete faunal restoration, yet nocturnal pitfall traps show low beetle diversity and zero native bats. What ecological limitation does this highlight?",
+                        visualHTML: `<div>🐦</div>`,
+                        options: [
+                            "Native fauna spans birds, reptiles, amphibians, freshwater fish, endemic bats, and invertebrates; bird recovery alone does not guarantee whole-system trophic health",
+                            "Invertebrates and reptiles are excluded from faunal monitoring because they migrate seasonally between offshore islands and the mainland",
+                            "Rising songbird populations always suppress native bat numbers through direct daytime competition for flowering canopy nectar"
+                        ],
+                        correctIndex: 0,
+                        hint: "Look at whether charismatic bird counts serve as a complete proxy for cryptic mammals, reptiles, and decomposer invertebrates.",
+                        successMsg: "Well reasoned. Whole-ecosystem faunal recovery requires tracking cryptic guilds—bats, lizards, frogs, fish, and invertebrates—rather than relying solely on visible bird counts."
+                    },
+                    {
+                        conceptId: 8,
+                        conceptTitle: "Commensal Foraging in Pīwakawaka",
+                        instruction: "Hikers on a damp beech track notice Pīwakawaka repeatedly darting within a metre of their boots, sparking debate over whether the birds are habituated to trail snacks. What behavioural ecology mechanism explains this pattern?",
+                        visualHTML: `<div>🪭</div>`,
+                        options: [
+                            "Commensal insectivory: footfall disturbs leaf-litter invertebrates into flight, and the fantail's broad tail enables tight aerial turns to capture flushed prey",
+                            "Learned food-begging conditioning triggered exclusively by hikers carrying brightly coloured plastic snack packets",
+                            "Territorial mobbing behaviour designed to drive large moving mammals away from ground-level burrow nests"
+                        ],
+                        correctIndex: 0,
+                        hint: "Match the bird's specialised aerodynamic tail morphology with what heavy boots disturb along damp forest margins.",
+                        successMsg: "Correct. Pīwakawaka exploit moving animals—historically moa and now walkers—as beaters that flush cryptic insects from foliage, an energy-efficient foraging strategy."
+                    },
+                    {
+                        conceptId: 9,
+                        conceptTitle: "Convergent Mammal-Niche Adaptations in Kiwi",
+                        instruction: "Isolated for tens of millions of years without terrestrial mammalian insectivores, Kiwi evolved hair-like feathers, marrow-filled bones, nocturnal foraging, and nostrils at the bill tip. How do these traits interact functionally?",
+                        visualHTML: `<div>🥝</div>`,
+                        options: [
+                            "They represent convergent evolution toward a forest-floor mammal niche: acute olfaction and bill-tip mechanoreceptors locate subterranean invertebrates in darkness",
+                            "They evolved solely as a rapid behavioural response over the past two centuries to evade introduced stoats and feral dogs",
+                            "Heavy marrow-filled bones allow Kiwi to dive efficiently into alpine lakes while bill-tip nostrils function as underwater snorkels"
+                        ],
+                        correctIndex: 0,
+                        hint: "Consider the deep evolutionary timescale of Gondwanan isolation and how Kiwi traits mirror nocturnal ground mammals elsewhere.",
+                        successMsg: "Exactly. In the absence of native ground mammals, Kiwi evolved convergent sensory and skeletal adaptations specialised for nocturnal, scent-guided soil foraging."
+                    },
+                    {
+                        conceptId: 10,
+                        conceptTitle: "Transformative Environmental Interpretation",
+                        instruction: "Two certified operators lead tours to the same coastal headland. Operator A recites geological dates and rushes guests to a viewpoint; Operator B links reef ecology, local pūrākau, and daily consumer choices. Why does Operator B achieve stronger conservation outcomes?",
+                        visualHTML: `<div>🧭</div>`,
+                        options: [
+                            "Interpretive guiding builds emotional relevance and causal understanding, shifting visitors from passive sightseeing toward lasting pro-environmental behaviour",
+                            "Presenting fewer factual dates reduces tour length so vehicles burn less diesel between scenic stops",
+                            "Using recorded bird lures alongside storytelling guarantees close-up wildlife photographs that boost social media reach"
+                        ],
+                        correctIndex: 0,
+                        hint: "Compare passive information delivery with environmental interpretation that connects meaning, place, and personal agency.",
+                        successMsg: "Correct. Effective environmental interpretation goes beyond reciting facts—linking ecological mechanisms and cultural narratives to foster lasting stewardship."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Sprout: Endemism & Forest Strata",
+                icon: "🦜",
+                soloTag: "SOLO Relational • Merit",
+                subject: "Evolutionary Isolation & Alpine Ecology (11–15)",
+                characterId: "svg-kea",
+                questions: [
+                    {
+                        conceptId: 11,
+                        conceptTitle: "Endemism & Global Extinction Risk",
+                        instruction: "Pūkeko self-introduced from Australia centuries ago and remain widespread overseas, whereas Kākāpō evolved exclusively in Aotearoa. When allocating scarce Department of Conservation funding, why does endemism carry decisive conservation weight?",
+                        visualHTML: `<div>🌏</div>`,
+                        options: [
+                            "Local extirpation of an endemic species means permanent global extinction, whereas self-introduced native species retain external source populations overseas",
+                            "Endemic species always reproduce faster in captivity than widespread native species, yielding higher returns per conservation dollar",
+                            "International conservation treaties legally prohibit protecting native species that share genetic ancestors with Australian populations"
+                        ],
+                        correctIndex: 0,
+                        hint: "Compare the global consequence of losing a population in Aotearoa when no wild backup exists anywhere else on Earth.",
+                        successMsg: "Spot on. Endemic taxa represent irreplaceable evolutionary lineages; if Aotearoa loses them, the entire biosphere loses them permanently."
+                    },
+                    {
+                        conceptId: 12,
+                        conceptTitle: "Canopy Architecture & Microclimate Buffering",
+                        instruction: "After windthrow opens a wide gap in an old-growth podocarp canopy, sensors on the forest floor log sharper daytime temperature spikes, lower humidity, and drying bryophyte mats. What systemic role of the intact canopy does this demonstrate?",
+                        visualHTML: `<div>🌲</div>`,
+                        options: [
+                            "Beyond capturing solar energy and producing nectar and fruit, closed canopies intercept wind and radiation to buffer the humid microclimate vital to understorey specialists",
+                            "Canopy trees pump groundwater directly upward onto fern fronds through aerial roots that stop functioning once wind increases",
+                            "Sunlight directly sterilises forest soil bacteria within hours, preventing any pioneer shrubs from colonising natural treefall gaps"
+                        ],
+                        correctIndex: 0,
+                        hint: "Link canopy interception of solar radiation and wind with the moisture stability required by shade-adapted floor communities.",
+                        successMsg: "Well analysed. An intact canopy acts as both primary photosynthetic engine and microclimate buffer, moderating temperature and moisture extremes below."
+                    },
+                    {
+                        conceptId: 13,
+                        conceptTitle: "Detrital Loops & Nutrient Cycling",
+                        instruction: "A resort landscaper proposes raking away all fallen leaf litter and decaying logs along a native bush walkway to make the trail look tidy for overseas guests. What cascading ecological disruption would this cause?",
+                        visualHTML: `<div>🍂</div>`,
+                        options: [
+                            "Removing detritus starves saprotrophic fungi and decomposer invertebrates, severing nutrient mineralisation back to roots and stripping shelter for lizards and beetles",
+                            "Bare mineral soil immediately absorbs more atmospheric nitrogen, accelerating canopy tree growth beyond sustainable heights",
+                            "Fallen logs release toxic tannins that prevent native seedlings from germinating, so clearing them improves forest regeneration"
+                        ],
+                        correctIndex: 0,
+                        hint: "Trace how organic nutrients locked in dead wood and leaves return to plant-available forms—and who lives inside damp litter.",
+                        successMsg: "Correct. Detrital food webs are the forest's nutrient-recycling engine; removing 'untidy' litter breaks nutrient cycling and destroys crucial invertebrate microhabitats."
+                    },
+                    {
+                        conceptId: 14,
+                        conceptTitle: "Ecological Release in Giant Wētā",
+                        instruction: "On mainland continents, large flightless nocturnal insects are rare because small ground mammals dominate the detritivore and seed-eating niche. Why did Aotearoa evolve giant Wētā weighing up to 70 grams that disperse alpine and forest seeds?",
+                        visualHTML: `<div>🦗</div>`,
+                        options: [
+                            "Absence of terrestrial mammalian competitors and predators permitted ecological release, enabling invertebrates to evolve larger body sizes and fill rodent-like niches",
+                            "Higher atmospheric oxygen levels over the South Pacific allowed all New Zealand insects to grow five times larger than global relatives",
+                            "Polynesian waka brought giant crickets intentionally to pollinate coastal flax stands after arriving in Aotearoa"
+                        ],
+                        correctIndex: 0,
+                        hint: "Connect the absence of native land rodents with 'ecological release' into an unoccupied nocturnal ground-foraging niche.",
+                        successMsg: "Precisely. Without mammalian rodents, endemic Wētā experienced ecological release—evolving mammal-scale bodies and becoming vital nocturnal seed dispersers."
+                    },
+                    {
+                        conceptId: 15,
+                        conceptTitle: "Anthropogenic Subsidies & Kea Mortality",
+                        instruction: "At an alpine pass carpark, tourists feed Kea high-carbohydrate scraps because the birds appear bold and hungry in winter snow. Telemetry studies later show carpark-habituated Kea suffer far higher mortality. Which interacting risks explain this?",
+                        visualHTML: `<div>🦜</div>`,
+                        options: [
+                            "Behavioural habituation draws curious Kea onto highways and historic lead-flashed roofs while nutritionally poor food disrupts natural foraging and increases vehicle strikes",
+                            "Refined carbohydrates instantly alter alpine parrot feather pigmentation, making them visible to native falcons against glacier ice",
+                            "Eating human food suppresses Kea intelligence so juveniles forget how to excavate winter alpine roots"
+                        ],
+                        correctIndex: 0,
+                        hint: "Combine the nutritional shortfall of scraps with the physical hazards—traffic and lead paint/flashing—concentrated around human buildings.",
+                        successMsg: "Well diagnosed. Feeding wild Kea reinforces dangerous proximity to vehicles, lead toxins, and pest traps while displacing balanced alpine foraging."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Sprout: Co-Evolution & Invasive Predators",
+                icon: "🦎",
+                soloTag: "SOLO Relational • Merit",
+                subject: "Mutualism, Relics & Mammalian Impacts (16–20)",
+                characterId: "svg-tui",
+                questions: [
+                    {
+                        conceptId: 16,
+                        conceptTitle: "Ornithophily & Pollinator Decline",
+                        instruction: "Native plants such as harakeke and kōwhai evolved curved tubular flowers matching the bill geometry and brush-tipped tongues of Tūī and Korimako. If introduced predators suppress honeyeater density in a valley, what happens to plant reproduction?",
+                        visualHTML: `<div>🎶</div>`,
+                        options: [
+                            "Cross-pollination drops sharply, reducing viable seed set and genetic diversity even when mature flowering trees still appear healthy",
+                            "Wind currents automatically compensate for missing bird pollinators because nectar-rich heavy pollen drifts readily across valleys",
+                            "Introduced wasps replace native songbirds as equally effective pollinators while defending flower stalks from leaf-eating moths"
+                        ],
+                        correctIndex: 0,
+                        hint: "Look beyond whether mature trees look green today—ask what happens to seed fertility and outcrossing when specialist bird pollinators disappear.",
+                        successMsg: "Correct. Co-evolved bird pollination (ornithophily) underpins viable seed production; losing pollinators creates a silent 'living dead' forest unable to regenerate."
+                    },
+                    {
+                        conceptId: 17,
+                        conceptTitle: "Evolutionary Distinctiveness & Thermal Risk in Tuatara",
+                        instruction: "Tuatara are the sole surviving species of order Rhynchocephalia and have temperature-dependent sex determination, where warmer nest soils produce more males. Why does climate warming pose a compounded threat to small island populations?",
+                        visualHTML: `<div>🦎</div>`,
+                        options: [
+                            "Sustained nest warming can skew sex ratios overwhelmingly male, risking demographic collapse in a slow-maturing, irreplaceable evolutionary lineage",
+                            "Warm temperatures accelerate Tuatara metabolism so much that hatchlings reach reproductive maturity in under six months and exhaust island insect stocks",
+                            "Tuatara are true lizards capable of swimming across open straits to cooler southern islands whenever soil temperatures rise"
+                        ],
+                        correctIndex: 0,
+                        hint: "Trace what happens to a small, slow-breeding population if warming nest temperatures stop producing females.",
+                        successMsg: "Sharp analysis. Because Tuatara combine ancient phylogenetic uniqueness, slow maturation, and temperature-dependent sex ratios, small thermal shifts can destabilise entire populations."
+                    },
+                    {
+                        conceptId: 18,
+                        conceptTitle: "Mātauranga Māori & Botanical Wayfinding",
+                        instruction: "Before artificial track markers existed, Māori travellers overturned fronds of the Silver Fern (Ponga) along forest routes at dusk. What physical property of the frond made this observational knowledge reliable under a dense canopy?",
+                        visualHTML: `<div>🌿</div>`,
+                        options: [
+                            "The pale, high-albedo silver-white abaxial surface reflects faint lunar and starlight far more strongly than dark forest litter",
+                            "Bioluminescent fungal colonies living exclusively on Ponga undersides emit green chemical light once a frond is snapped",
+                            "High moisture retention in overturned fronds creates a cooling vapour trail detectable by scent in humid valleys"
+                        ],
+                        correctIndex: 0,
+                        hint: "Contrast passive optical reflectance (albedo) of faint moonlight against biological light emission.",
+                        successMsg: "Correct. Overturning Ponga fronds exploits the pale underside's high optical reflectance to bounce faint moonlight into clear nocturnal trail markers—an enduring example of empirical Mātauranga."
+                    },
+                    {
+                        conceptId: 19,
+                        conceptTitle: "Foundation Species Dynamics in Ancient Kauri",
+                        instruction: "A mature Kauri over 1,000 years old shapes soil acidity via thick resinous litter, stores massive biomass carbon, and hosts dozens of epiphytic species in its crown. Why can't planting ten fast-growing exotic trees offset losing one ancient Kauri?",
+                        visualHTML: `<div>🌳</div>`,
+                        options: [
+                            "Ancient Kauri function as irreplaceable foundation species whose centuries-old canopy microhabitats, fungal networks, and soil chemistry cannot be replicated rapidly",
+                            "Exotic conifers cannot perform photosynthesis in northern New Zealand clay soils and die before reaching canopy height",
+                            "Kauri are the sole vascular plants in Aotearoa capable of fixing atmospheric nitrogen inside woody root nodules"
+                        ],
+                        correctIndex: 0,
+                        hint: "Distinguish between raw tree count and the centuries-long structural, microbial, and epiphytic complexity of an old-growth foundation tree.",
+                        successMsg: "Well reasoned. Tree counts are not ecologically interchangeable; ancient foundation species anchor complex epiphytic and soil communities that take centuries to reassemble."
+                    },
+                    {
+                        conceptId: 20,
+                        conceptTitle: "Evolutionary Naivety to Mammalian Predators",
+                        instruction: "Why did Aotearoa's native birds suffer catastrophic extinctions after the arrival of rats, stoats, and possums, whereas European birds coexist with those same mammals?",
+                        visualHTML: `<div>🐀</div>`,
+                        options: [
+                            "Aotearoa birds evolved primarily under visual avian predators—favouring camouflage, freezing, strong scent, and flightlessness—leaving them defenseless against olfactory nocturnal mammals",
+                            "European songbirds possess toxic feather alkaloids that repel mustelids, whereas island birds lost chemical defences in mild climates",
+                            "Introduced mammals multiplied rapidly solely because Aotearoa had no native rainfall extremes to limit winter rodent survival"
+                        ],
+                        correctIndex: 0,
+                        hint: "Compare anti-predator defences that defeat a daytime visual eagle with what happens against a nocturnal scent-hunting stoat.",
+                        successMsg: "Spot on. Evolutionary naivety explains the mismatch: traits like freezing and ground-nesting worked against visual eagles like Haast's eagle, but fail fatally against scent-hunting mammals."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "Sprout: Sanctuaries & Track Ecology",
+                icon: "🥾",
+                soloTag: "SOLO Relational • Merit",
+                subject: "Exclusion Fences, Halo Effects & Low-Impact Access (21–25)",
+                characterId: "svg-ruru",
+                questions: [
+                    {
+                        conceptId: 21,
+                        conceptTitle: "Mainland Sanctuaries & The Halo Effect",
+                        instruction: "Fenced mainland sanctuaries such as Zealandia cost millions to maintain beside urban centres. Ecologists observe that native Tūī, Kākā, and Kererū rebound not only inside the fence, but across surrounding suburbs too. What drives this 'halo effect'?",
+                        visualHTML: `<div>🏰</div>`,
+                        options: [
+                            "Predator exclusion inside the sanctuary boosts breeding success until dispersing birds spill outward—especially where surrounding residents maintain backyard trapping networks",
+                            "The ultrasonic hum of curved stainless-steel predator fences repels rats and possums up to ten kilometres beyond the perimeter",
+                            "Urban birdfeeders filled with sugar water completely eliminate mammalian predation across suburban parks"
+                        ],
+                        correctIndex: 0,
+                        hint: "Combine high breeding productivity inside a predator-free core with community pest control in the surrounding urban matrix.",
+                        successMsg: "Correct. Fenced sanctuaries act as demographic source populations; paired with community trapping in surrounding neighbourhoods, dispersing birds restore urban biodiversity."
+                    },
+                    {
+                        conceptId: 22,
+                        conceptTitle: "Dual Risk Management via Track Markers",
+                        instruction: "In dense sub-alpine cloud forest, hikers sometimes step off marked Department of Conservation routes to seek unobstructed views, assuming GPS phone apps guarantee safety. Why do rangers still insist on adhering strictly to official orange track markers?",
+                        visualHTML: `<div>🟧</div>`,
+                        options: [
+                            "Phone batteries fail in cold weather and GPS cannot show concealed bluffs or fragile off-track moss beds—official routes concentrate wear and safeguard trampers",
+                            "Orange triangles contain embedded satellite beacons that automatically trigger Search and Rescue if a tramper walks more than five metres off trail",
+                            "Off-track hiking is restricted primarily to protect private timber leases operating inside national parks"
+                        ],
+                        correctIndex: 0,
+                        hint: "Evaluate both the physical safety limits of consumer smartphones in backcountry terrain and the ecological cost of informal spur trails.",
+                        successMsg: "Well analysed. Official markers serve twin risk-management goals: routing trampers safely around hidden hazards while confining trampling impacts to durable corridors."
+                    },
+                    {
+                        conceptId: 23,
+                        conceptTitle: "Trampling, Compaction & Trail Braiding",
+                        instruction: "When winter rain makes a formed walking track muddy, well-meaning hikers step onto the dry fern verge beside the mud. Over two seasons, the track widens from one metre to six metres. What physical process causes this 'trail braiding'?",
+                        visualHTML: `<div>🌱</div>`,
+                        options: [
+                            "Skirting mud compacts adjacent soil, crushes binding roots, and eliminates infiltration—turning the newly trampled verge into wider mud and accelerating erosion",
+                            "Wet boots transfer weed seeds exclusively onto dry margins, causing native ferns to die back before hikers even step on them",
+                            "Widening tracks naturally reduces erosion by spreading each hiker's weight across a larger surface area of hillside"
+                        ],
+                        correctIndex: 0,
+                        hint: "Trace the feedback loop when thousands of hikers step around a puddle rather than walking straight through the formed tread.",
+                        successMsg: "Precisely. Walking straight through the formed tread preserves adjoining vegetation and soil structure; skirting puddles triggers progressive compaction, root kill, and track widening."
+                    },
+                    {
+                        conceptId: 24,
+                        conceptTitle: "Anthropogenic Noise & Acoustic Masking",
+                        instruction: "A popular gorge track sees rising numbers of groups playing portable Bluetooth speakers while walking. Bioacoustics researchers measure reduced bird territory occupancy within 150 metres of the trail. What mechanism explains this displacement?",
+                        visualHTML: `<div>🤫</div>`,
+                        options: [
+                            "Broadband human noise masks bird mate-attraction and predator-alarm frequencies, elevating stress hormones and forcing breeding pairs out of prime habitat",
+                            "Low-frequency bass vibrations physically shake insect larvae off canopy leaves, depleting food near the track",
+                            "Native birds interpret human music as rival bird song and waste energy attacking speakers until exhausted"
+                        ],
+                        correctIndex: 0,
+                        hint: "Focus on acoustic masking—how overlapping sound frequencies interfere with vital survival signals in dense forest.",
+                        successMsg: "Correct. Acoustic masking degrades habitat quality just like physical clearing does, impairing alarm detection, territory defence, and reproductive communication."
+                    },
+                    {
+                        conceptId: 25,
+                        conceptTitle: "Organic Waste & Pest Subsidies",
+                        instruction: "A tramper argues that tossing banana peels and apple cores off an alpine track is harmless because fruit is biodegradable. Why does Leave No Trace Aotearoa classify discarded food scraps as an active biosecurity and pest hazard?",
+                        visualHTML: `<div>👣</div>`,
+                        options: [
+                            "Cool montane climates slow decomposition for months while calorie-dense scraps subsidise introduced rodents, spread exotic seeds, and alter wild animal foraging",
+                            "Decomposing fruit lowers alpine soil pH so severely that native tussock grasses cannot survive within ten metres",
+                            "Biodegradable peels attract endangered native bats out of hollow trees during daylight hours"
+                        ],
+                        correctIndex: 0,
+                        hint: "Consider both decomposition rate in cool ecosystems and which invasive species gain a winter survival boost from human food scraps.",
+                        successMsg: "Spot on. 'Biodegradable' does not mean benign in wild ecosystems; food scraps feed introduced rats and mice, introduce non-native seeds, and persist in cool alpine zones."
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "Sprout: Eco-Tourism Integrity & Risk",
+                icon: "📸",
+                soloTag: "SOLO Relational • Merit",
+                subject: "Greenwashing, Rangers & Alpine Safety (26–30)",
+                characterId: "svg-takahe",
+                questions: [
+                    {
+                        conceptId: 26,
+                        conceptTitle: "Cumulative Resource Extraction",
+                        instruction: "A visitor collecting a single smooth stone and two shells from a busy coastal national park argues that taking three items has zero measurable impact on a four-kilometre beach. What systems principle exposes the flaw in this reasoning?",
+                        visualHTML: `<div>📸</div>`,
+                        options: [
+                            "Cumulative impact: multiplied across tens of thousands of annual visitors, small individual removals strip hermit-crab shells, calcium carbonate, and intertidal microhabitats",
+                            "Individual stones act as magnetic compass anchors that migratory shorebirds require to orient during autumn departures",
+                            "Removing driftwood immediately triggers coastal cliff collapse within a single tidal cycle"
+                        ],
+                        correctIndex: 0,
+                        hint: "Scale a seemingly negligible individual action up to the annual visitation count of a major protected area.",
+                        successMsg: "Correct. Cumulative impact turns trivial individual takeaways into severe habitat depletion—which is why protected areas uphold 'take only photographs'."
+                    },
+                    {
+                        conceptId: 27,
+                        conceptTitle: "Auditing Eco-Tourism vs. Greenwashing",
+                        instruction: "A school Geography class evaluates two coastal wildlife operators advertising 'Eco-Friendly Tours.' Operator X holds Qualmark Gold, caps groups at eight, enforces 20-metre seal buffers, and publishes predator-trapping grants. Operator Y plants ten trees a year while edging kayaks into seal haul-outs for close photos. How do you distinguish them?",
+                        visualHTML: `<div>♻️</div>`,
+                        options: [
+                            "Operator X demonstrates verifiable low-impact standards, wildlife ethics, and measurable conservation funding; Operator Y practises greenwashing by pairing token gestures with harmful operations",
+                            "Both qualify equally as eco-tourism because any operator running non-motorised kayaks automatically avoids carbon emissions",
+                            "Operator Y is superior because direct tree planting offsets physical disturbance to resting marine mammals"
+                        ],
+                        correctIndex: 0,
+                        hint: "Test whether symbolic off-site gestures can offset direct wildlife harm—and look for independent auditing plus operational restraint.",
+                        successMsg: "Well evaluated. Authentic eco-tourism is judged by verifiable operational standards, wildlife welfare, education, and audited conservation contributions—not green marketing slogans."
+                    },
+                    {
+                        conceptId: 28,
+                        conceptTitle: "Multi-Disciplinary Conservation Rangering",
+                        instruction: "Public debates sometimes portray Department of Conservation rangers purely as track-maintenance labourers. In reality, a single alpine district ranger manages stoat traplines, monitors rare Takahē nests, inspects suspension bridges, and briefs visitors. Why are these roles integrated?",
+                        visualHTML: `<div>🧭</div>`,
+                        options: [
+                            "Visitor access, infrastructure integrity, biodiversity monitoring, and pest control are interdependent—field presence informs adaptive management across the whole protected area",
+                            "Combining roles exists solely to eliminate the need for ecological scientists or university researchers on public conservation land",
+                            "Rangers focus on visitor bridges strictly to generate commercial toll revenue for regional councils"
+                        ],
+                        correctIndex: 0,
+                        hint: "Look at how field observations of wildlife, pests, weather, and visitor flow reinforce one another inside one landscape.",
+                        successMsg: "Correct. Modern conservation rangering integrates applied ecology, biosecurity, asset safety, and public advocacy so management adapts rapidly to real field conditions."
+                    },
+                    {
+                        conceptId: 29,
+                        conceptTitle: "Cultural Authenticity & Economic Leakage",
+                        instruction: "A tourist town's main street sells imported resin carvings imitating Māori pounamu motifs alongside a studio where local Ngāi Tahu carvers work ethically sourced West Coast jade. Beyond aesthetics, what dual harm does buying imported imitations cause?",
+                        visualHTML: `<div>📿</div>`,
+                        options: [
+                            "It causes economic leakage—draining tourism revenue offshore—while misappropriating protected cultural designs without whakapapa or community consent",
+                            "Imported resin carvings break international biosecurity rules by harbouring live tropical forest borers",
+                            "Buying local hand-carved pounamu increases national carbon emissions compared with container-shipped plastic souvenirs"
+                        ],
+                        correctIndex: 0,
+                        hint: "Evaluate both where the tourist's money ends up (economic leakage) and who holds cultural authority over indigenous motifs.",
+                        successMsg: "Sharp judgement. Supporting authentic local and Māori artisans retains revenue in regional communities and honours intellectual and cultural integrity."
+                    },
+                    {
+                        conceptId: 30,
+                        conceptTitle: "Maritime-Alpine Weather Volatility",
+                        instruction: "Every summer, overseas hikers set out onto Tongariro or Fiordland tracks in cotton hoodies under clear morning skies, only to require rescue for hypothermia four hours later. Which geographical and physiological factors interact to create this hazard?",
+                        visualHTML: `<div>🧥</div>`,
+                        options: [
+                            "Fast-moving Southern Ocean fronts colliding with steep alpine topography trigger abrupt temperature drops and wind-driven rain; wet cotton loses insulation and accelerates conductive heat loss",
+                            "New Zealand mountain air contains 40% less oxygen at 1,500 metres than Northern Hemisphere ranges, triggering immediate altitude collapse",
+                            "MetService forecasts exclude national parks during summer months because alpine pressure systems cannot be modelled"
+                        ],
+                        correctIndex: 0,
+                        hint: "Link oceanic frontal speed over steep relief with why wet cotton fabrics strip body heat far faster than wool or synthetic shells.",
+                        successMsg: "Correct. Aotearoa's maritime-alpine climate can shift from sunshine to sleet within an hour—making forecasts, turnaround discipline, and wool/waterproof layers essential survival controls."
+                    }
+                ]
+            },
+            {
+                id: 7,
+                title: "Stem: Biosecurity, Trophic Webs & Tikanga",
+                icon: "🧼",
+                soloTag: "SOLO Relational • Merit",
+                subject: "Keystone Dispersal, Pathogens & Cultural Authority (31–35)",
+                characterId: "svg-huntaway",
+                questions: [
+                    {
+                        conceptId: 31,
+                        conceptTitle: "Keystone Seed Dispersal by Kererū",
+                        instruction: "Kererū are the only surviving native forest birds with a gape wide enough to swallow and disperse whole fruits larger than 12 millimetres—such as tawa, taraire, miro, and karaka. If regional Kererū numbers collapse, what multi-decade shift follows?",
+                        visualHTML: `<div>🪶</div>`,
+                        options: [
+                            "Large-seeded canopy trees fail to colonise distant light gaps, progressively simplifying forest composition toward small-seeded or wind-dispersed species",
+                            "Smaller endemic birds such as Tūī and Korimako expand their bill gape within two generations to replace the missing dispersal function",
+                            "Large seeds germinate equally well directly beneath parent trunks because parent shade eliminates competition from weeds"
+                        ],
+                        correctIndex: 0,
+                        hint: "Consider the morphological gape constraint and why seeds dropped directly beneath a parent tree suffer high mortality and zero dispersal.",
+                        successMsg: "Exactly. As a keystone frugivore, the Kererū drives long-distance regeneration of Aotearoa's canopy giants; losing it reshapes forest structure for centuries."
+                    },
+                    {
+                        conceptId: 32,
+                        conceptTitle: "Soil-Borne Pathogen Biosecurity (Kauri Dieback)",
+                        instruction: "Kauri dieback is caused by Phytophthora agathidicida, a microscopic oomycete whose swimming spores travel in damp soil and infect fine roots, choking nutrient transport. Why do boardwalks and boot-scrubbing stations work only when paired with strict stay-on-track compliance?",
+                        visualHTML: `<div>🥾</div>`,
+                        options: [
+                            "A single pinhead of infested mud carried past a cleaning station onto exposed roots can introduce an incurable pathogen across an entire healthy catchment",
+                            "Boardwalks release copper ions into rainwater that cure already-infected Kauri trees within two growing seasons",
+                            "Boot disinfectant sprays eliminate airborne spores blown between Kauri crowns during cyclonic winds"
+                        ],
+                        correctIndex: 0,
+                        hint: "Focus on the transmission vector (microscopic soil particles on boots) and the absence of any field-scale cure once roots are infected.",
+                        successMsg: "Well reasoned. Because Kauri dieback has no reliable cure, interrupting soil-vector transmission via scrubbing, spraying, and elevated boardwalks is the primary defence."
+                    },
+                    {
+                        conceptId: 33,
+                        conceptTitle: "Island Biogeography & Quarantine Design",
+                        instruction: "Offshore sanctuaries like Whenua Hou (Codfish Island) sustain critically endangered Kākāpō, yet biosecurity officers still enforce sealed luggage checks, rodent-detector dogs, and perimeter trap grids. If ocean water blocks reinvasion, why keep these expensive layers?",
+                        visualHTML: `<div>🏝️</div>`,
+                        options: [
+                            "Water stops overland migration, but boats, kayaks, and strong-swimming stoats or stowaway rodents can breach the barrier—one pregnant rat can undo decades of recovery",
+                            "Offshore island soils naturally lack essential trace minerals unless rangers inspect and sterilise incoming visitor boots",
+                            "Strict quarantine exists mainly to limit media access rather than address realistic biological reinvasion pathways"
+                        ],
+                        correctIndex: 0,
+                        hint: "Combine the natural ocean barrier with anthropogenic transport vectors (vessels, gear) and the swimming range of stoats.",
+                        successMsg: "Correct. Predator-free islands act as ecological arks only when natural water barriers are backed by strict quarantine against vessel stowaways and swimming predators."
+                    },
+                    {
+                        conceptId: 34,
+                        conceptTitle: "Indigenous-Led Cultural Tourism & Tino Rangatiratanga",
+                        instruction: "Compare two cultural tourism models: an overseas franchise staging generic performances with external scripts, versus a hapū-owned venture sharing local pūrākau, restoration projects, and hospitality on ancestral land. Why is the hapū-owned model more sustainable?",
+                        visualHTML: `<div>🎭</div>`,
+                        options: [
+                            "It ensures cultural integrity, keeps profits within the community, and connects living whakapapa directly to local environmental restoration led by Tangata Whenua",
+                            "Hapū-owned enterprises are exempt from national health, safety, and environmental resource consent standards",
+                            "Generic staged performances are preferable because they protect local histories by keeping real stories completely undisclosed"
+                        ],
+                        correctIndex: 0,
+                        hint: "Assess authority over storytelling, local economic retention, and alignment between heritage and environmental care.",
+                        successMsg: "Precisely. Indigenous-led tourism upholds cultural authority, retains value locally, and grounds visitor learning in living kaitiakitanga."
+                    },
+                    {
+                        conceptId: 35,
+                        conceptTitle: "Function of Pōwhiri & Marae Tikanga",
+                        instruction: "Before entering a wharenui during a formal pōwhiri, visitors pause for karanga, whaikōrero, waiata, hongi, and shared kai, and remove footwear at the threshold. How should senior students interpret these protocols?",
+                        visualHTML: `<div>🏛️</div>`,
+                        options: [
+                            "As a structured ceremonial framework that safely transitions guests from tapu (outsider) to noa (welcomed), honouring ancestors, hosts, and the integrity of the space",
+                            "As purely historical theatre maintained for international visitors that holds no active legal or relational role in contemporary Aotearoa",
+                            "As housekeeping rules intended mainly to prevent muddy hiking boots from damaging polished timber floors"
+                        ],
+                        correctIndex: 0,
+                        hint: "Look at the relational and spiritual transition from tapu to noa rather than reducing tikanga to surface etiquette or theatre.",
+                        successMsg: "Well understood. Pōwhiri tikanga is a living relational process—shifting visitors respectfully from outsider to welcomed whānau while honouring ancestral presence."
+                    }
+                ]
+            },
+            {
+                id: 8,
+                title: "Stem: Geodynamics, Ecotones & Succession",
+                icon: "🌋",
+                soloTag: "SOLO Relational • Merit",
+                subject: "Geothermal, Glaciers, Edges & Restoration (36–40)",
+                characterId: "svg-whio",
+                questions: [
+                    {
+                        conceptId: 36,
+                        conceptTitle: "Geothermal Systems & Conservation Trade-Offs",
+                        instruction: "In the Taupō Volcanic Zone, deep rainwater superheated by subduction-zone magma feeds both renewable geothermal power plants and rare thermophilic geyser fields prized by tourists. What core resource-management tension must regional planners balance?",
+                        visualHTML: `<div>♨️</div>`,
+                        options: [
+                            "Excessive deep fluid extraction can depressurise shallow aquifers and extinguish surface geysers and extremophile ecosystems, requiring protected geothermal fields alongside power generation",
+                            "Geothermal steam stations emit more carbon dioxide per megawatt-hour than coal stations, making them unsuitable for clean energy",
+                            "Surface hot springs are fed solely by rainwater heated by summer sunshine, so deep drilling has zero hydrological link to geysers"
+                        ],
+                        correctIndex: 0,
+                        hint: "Connect deep industrial fluid drawdown with surface aquifer pressure that sustains natural geysers and heat-tolerant microbes.",
+                        successMsg: "Correct. Hydrological connectivity means balancing renewable geothermal energy with strict no-extraction protection for sensitive geyser and extremophile habitats."
+                    },
+                    {
+                        conceptId: 37,
+                        conceptTitle: "Glacial Mass Balance & Tourism Adaptation",
+                        instruction: "West Coast valley glaciers such as Kā Roimata o Hine Hukatere (Franz Josef) have retreated rapidly as regional temperatures rose, forcing guided glacier walks onto helicopter access. What does negative glacial mass balance signify ecologically and for tourism?",
+                        visualHTML: `<div>🧊</div>`,
+                        options: [
+                            "Annual ablation (melt) exceeds winter snow accumulation due to atmospheric warming; relying on helicopters to reach retreating ice compounds the very emissions driving retreat",
+                            "Glacier retreat is driven primarily by foot traffic compressing terminal ice, so switching visitors to helicopters solves the underlying cause",
+                            "Retreating glaciers permanently increase dry-summer alpine river flows because ice sheets replenish faster as air warms"
+                        ],
+                        correctIndex: 0,
+                        hint: "Examine both the physical mass-balance equation (accumulation vs. ablation) and the carbon paradox of helicopter-dependent glacier tourism.",
+                        successMsg: "Sharp systems thinking. Negative mass balance reflects warming climate forcing, and compensating for ice retreat with high-emission aviation creates a self-reinforcing climate paradox."
+                    },
+                    {
+                        conceptId: 38,
+                        conceptTitle: "Ecotone Dynamics & Edge Vulnerability",
+                        instruction: "Estuary–coastal forest margins are classic ecotones supporting high biodiversity from marine, freshwater, and terrestrial webs. Yet coastal roads and seawalls often squeeze these narrow zones. Why is 'coastal squeeze' so damaging under sea-level rise?",
+                        visualHTML: `<div>🏖️</div>`,
+                        options: [
+                            "Hard infrastructure blocks tidal wetlands and saltmarsh ecotones from migrating inland as seas rise, collapsing critical nursery habitats and flood buffers",
+                            "Ecotones naturally require concrete seawalls to stop salt spray from entering native forest canopy edges",
+                            "Marine species living in estuaries adapt instantaneously to dry inland pasture whenever tides advance"
+                        ],
+                        correctIndex: 0,
+                        hint: "Picture rising sea levels on one side of a narrow tidal wetland and an immovable road or seawall on the landward side.",
+                        successMsg: "Precisely. Coastal squeeze traps rich ecotones between rising seas and rigid human barriers—underscoring why managed retreat and wide riparian/coastal buffers matter."
+                    },
+                    {
+                        conceptId: 39,
+                        conceptTitle: "Biodiversity Outcomes vs. Single-Metric Afforestation",
+                        instruction: "A regional carbon scheme proposes planting monoculture exotic pine plantations on marginal steep hills instead of funding slower regenerating native bush. From an ecosystem-conservation perspective, what key limitation does monoculture afforestation carry?",
+                        visualHTML: `<div>🌲</div>`,
+                        options: [
+                            "While monocultures sequester carbon rapidly in the short term, they support lower endemic biodiversity, higher wildfire and pest risk, and heavy sediment runoff if clear-felled",
+                            "Exotic pine trees release more carbon dioxide through photosynthesis than they absorb during their first twenty years",
+                            "Native forests never store carbon long-term because decaying forest floors release 100% of woody biomass back into the air each autumn"
+                        ],
+                        correctIndex: 0,
+                        hint: "Weigh fast short-term carbon accounting against long-term biodiversity, harvest-induced erosion, and permanent carbon residency.",
+                        successMsg: "Well analysed. Modern conservation evaluates multiple outcomes—permanent native forests store durable carbon while delivering irreplaceable biodiversity, slope stability, and clean water."
+                    },
+                    {
+                        conceptId: 40,
+                        conceptTitle: "Facilitation in Ecological Succession",
+                        instruction: "Volunteers restoring retired pasture back into podocarp forest plant dense, hardy mānuka and kānuka first rather than putting young rimu and tōtara straight into exposed grass. Which successional mechanism justifies this staged strategy?",
+                        visualHTML: `<div>🌱</div>`,
+                        options: [
+                            "Facilitation: hardy pioneer species tolerate frost and wind, suppress pasture grasses, and create sheltered, shaded microclimates that nurse slow-growing climax seedlings",
+                            "Competitive exclusion: mānuka roots release herbicides that kill all surrounding native shrubs so only tall podocarps survive",
+                            "Primary volcanic succession: bare sheep pasture contains zero soil microbes until mānuka generates mineral rock dust"
+                        ],
+                        correctIndex: 0,
+                        hint: "Look at how tough early-stage 'nurse' plants modify microclimate stress to enable later climax canopy species to establish.",
+                        successMsg: "Correct. Ecological facilitation uses resilient nurse canopies to suppress weeds and buffer wind and frost, dramatically boosting survival of long-lived podocarps."
+                    }
+                ]
+            },
+            {
+                id: 9,
+                title: "Bloom: Decarbonising Tourism & Wāhi Tapu",
+                icon: "🚲",
+                soloTag: "SOLO Extended Abstract • Excellence",
+                subject: "Carbon Strategy, Local Multipliers & Sacred Governance (41–45)",
+                characterId: "svg-kekeno",
+                questions: [
+                    {
+                        conceptId: 41,
+                        conceptTitle: "Systemic Tourism Decarbonisation",
+                        instruction: "Long-haul international aviation accounts for the largest share of Aotearoa's tourism carbon footprint, yet regional domestic hops also add sharp emissions per kilometre. Which visitor strategy best reduces total emissions per holiday day without abandoning regional communities?",
+                        visualHTML: `<div>🚲</div>`,
+                        options: [
+                            "Promoting slower, longer-stay itineraries that consolidate regional travel via rail, shared electric coaches, and cycle trails rather than rapid multi-flight 'tick-box' loops",
+                            "Encouraging overseas visitors to take shorter three-day trips while buying voluntary offsets that cover only hotel electricity",
+                            "Replacing shared tour coaches with individual petrol rental vehicles so travellers distribute exhaust evenly across rural highways"
+                        ],
+                        correctIndex: 0,
+                        hint: "Compare emissions per day of stay and per passenger-kilometre between high-churn short flights versus slow, longer-stay regional travel.",
+                        successMsg: "Excellent synthesis. Longer stays dilute unavoidable long-haul emissions per day, while low-carbon surface transit deepens regional economic benefit and cuts domestic emissions."
+                    },
+                    {
+                        conceptId: 42,
+                        conceptTitle: "The Local Economic Multiplier",
+                        instruction: "A rural gateway town hosts 100,000 visitors a year, yet local schools and community trapping groups see little benefit because most tourists stay in offshore-owned chain lodges and pre-pay overseas booking platforms. Which economic concept explains this gap?",
+                        visualHTML: `<div>🏪</div>`,
+                        options: [
+                            "High economic leakage weakens the local multiplier; shifting spending to locally owned accommodation, guides, and growers keeps each dollar recirculating inside the region",
+                            "Rural towns experience inflation solely because tourists pay in foreign currencies that New Zealand banks cannot convert",
+                            "Local ownership automatically lowers visitor numbers below viable thresholds because small operators cannot advertise online"
+                        ],
+                        correctIndex: 0,
+                        hint: "Trace how many times a dollar spent with a locally owned business recirculates locally compared with revenue repatriated offshore.",
+                        successMsg: "Spot on. Minimising economic leakage strengthens the local multiplier—turning tourism revenue into durable regional livelihoods and community-funded conservation."
+                    },
+                    {
+                        conceptId: 43,
+                        conceptTitle: "Behavioural Spillover & Conservation Ambassadors",
+                        instruction: "Critics argue that eco-tourism in Aotearoa cannot solve global biodiversity decline because New Zealand represents a tiny fraction of Earth's land area. Under what conditions can Aotearoa's sanctuaries exert disproportionate global influence?",
+                        visualHTML: `<div>🌍</div>`,
+                        options: [
+                            "When evidence-based sanctuary models, co-governance frameworks, and transformative visitor learning spark behavioural spillover and policy adoption internationally",
+                            "When visiting tourists export viable native seeds and soil samples overseas to establish satellite New Zealand forests on other continents",
+                            "Only if international visitor arrivals double every decade to maximise ticket sales at coastal marine reserves"
+                        ],
+                        correctIndex: 0,
+                        hint: "Look for knowledge transfer, proof-of-concept restoration science, and positive behavioural spillover—without violating biosecurity.",
+                        successMsg: "Well argued. Aotearoa's predator-free innovations and indigenous co-governance act as global proof-of-concept models, inspiring restoration practices well beyond our shores."
+                    },
+                    {
+                        conceptId: 44,
+                        conceptTitle: "Sustainable vs. Regenerative Tourism",
+                        instruction: "A conventional 'sustainable' hotel cuts towel washing and reduces single-use plastics to lower its negative footprint. A 'regenerative' coastal operator goes further by embedding guests in funded riparian planting and estuary monitoring led by local mana whenua. What distinguishes the two paradigms?",
+                        visualHTML: `<div>🏡</div>`,
+                        options: [
+                            "Sustainable tourism aims to minimise net harm ('do less bad'), whereas regenerative tourism redesigns visitor activity so ecological and community systems emerge measurably stronger",
+                            "Regenerative tourism eliminates all commercial revenue by requiring every tourism business to operate strictly as an unpaid charity",
+                            "Sustainable hotels achieve zero ecological impact immediately, whereas regenerative tours only apply to forestry companies"
+                        ],
+                        correctIndex: 0,
+                        hint: "Contrast harm-minimisation against net-positive ecological and social renewal driven by host-community priorities.",
+                        successMsg: "Exactly. Regenerative tourism moves beyond 'doing less harm' toward net-positive restoration—ensuring destinations flourish because of thoughtful, community-guided visitation."
+                    },
+                    {
+                        conceptId: 45,
+                        conceptTitle: "Navigating Access Rights & Wāhi Tapu",
+                        instruction: "Mountaineers on Aoraki and Tongariro are asked not to stand on the very highest summit crest because local iwi hold the peak as wāhi tapu—sacred ancestral head. A climber insists public land guarantees unrestricted access to every metre. How does ethical governance resolve this tension?",
+                        visualHTML: `<div>🙏</div>`,
+                        options: [
+                            "Public access carries cultural and Te Tiriti obligations; stopping metres below a sacred crest preserves recreational adventure while upholding iwi mana and wāhi tapu",
+                            "Access restrictions on alpine summits are legally enforceable only when physical snowstorms make climbing mechanically impossible",
+                            "Spiritual values should be weighed only on privately titled land, never inside national parks managed for public recreation"
+                        ],
+                        correctIndex: 0,
+                        hint: "Consider how stopping just below a summit reconciles meaningful outdoor recreation with Te Tiriti obligations and cultural dignity.",
+                        successMsg: "Insightful judgement. Ethical stewardship recognises that public enjoyment is never absolute—honouring wāhi tapu demonstrates cultural maturity without diminishing the alpine journey."
+                    }
+                ]
+            },
+            {
+                id: 10,
+                title: "Bloom: Master Kaitiaki & Systems Governance",
+                icon: "👑",
+                soloTag: "SOLO Extended Abstract • Excellence",
+                subject: "Applied Stewardship, Revegetation & Recovery (46–50)",
+                characterId: "svg-kereru",
+                questions: [
+                    {
+                        conceptId: 46,
+                        conceptTitle: "Designing a Whole-System Regenerative Itinerary",
+                        instruction: "You are commissioned to audit a 48-hour regional visitor itinerary for overseas delegates attending a climate summit. Which integrated programme best aligns Manaakitanga, biosecurity, low-carbon mobility, and community benefit?",
+                        visualHTML: `<div>🗺️</div>`,
+                        options: [
+                            "Electric coach transfer to a hapū-guided sanctuary with strict boot biosecurity, local seasonal dining, and a citizen-science coastal litter survey logging source data",
+                            "Private helicopter hops across three mountain peaks paired with imported gift hampers and an unguided dusk walk through a Little Blue Penguin colony",
+                            "Self-drive diesel 4WD dune excursions followed by purchasing uncertified shell jewellery from a motorway franchise"
+                        ],
+                        correctIndex: 0,
+                        hint: "Evaluate all four interacting criteria simultaneously: transport emissions, biosecurity/wildlife ethics, local economic capture, and meaningful cultural partnership.",
+                        successMsg: "Comprehensive synthesis. Integrating low-emission shared transit, biosecurity discipline, local value retention, and indigenous-led learning models gold-standard regenerative tourism."
+                    },
+                    {
+                        conceptId: 47,
+                        conceptTitle: "Eco-Sourcing & Multi-Function Riparian Design",
+                        instruction: "A secondary school partners with regional ecologists to revegetate a wind-exposed stream bank linking two forest fragments. Why do ecologists insist on eco-sourced local kōwhai and harakeke rather than cheaper nursery cultivars bred in another island?",
+                        visualHTML: `<div>🌼</div>`,
+                        options: [
+                            "Locally eco-sourced genetics are adapted to regional frost, wind, and soils—preventing genetic pollution while stabilising banks, cooling streams, and providing seasonal bird corridors",
+                            "Cultivars grown in other regions cannot photosynthesise in local stream sediments and fail to form woody root systems",
+                            "Planting kōwhai and flax beside streams removes the need for upstream farm fencing because livestock refuse to cross dense flax"
+                        ],
+                        correctIndex: 0,
+                        hint: "Combine local genetic adaptation (eco-sourcing) with the linked hydrological and nectar-corridor functions of riparian planting.",
+                        successMsg: "Spot on. Eco-sourcing preserves regional genetic integrity while pairing bank stabilisation, stream shading, and nectar stepping-stones for mobile forest birds."
+                    },
+                    {
+                        conceptId: 48,
+                        conceptTitle: "Social Norms & Constructive Kaitiaki Advocacy",
+                        instruction: "At a crowded alpine lookout, a visitor discards a plastic wrapper and steps past a barrier onto fragile cushion-bog plants for a selfie. Behavioural psychology shows aggressive public shaming often triggers defiance. What Kaitiaki intervention works best?",
+                        visualHTML: `<div>🗣️</div>`,
+                        options: [
+                            "Model calm stewardship—offer to carry the wrapper and warmly explain why fragile alpine cushions take decades to recover—activating pro-social norms without hostility",
+                            "Film and publicly confront the visitor loudly so bystanders enforce compliance through social embarrassment",
+                            "Say nothing and leave the wrapper untouched so Department of Conservation rangers can measure true visitor litter rates"
+                        ],
+                        correctIndex: 0,
+                        hint: "Pair psychological effectiveness (activating descriptive social norms without defensiveness) with Manaakitanga.",
+                        successMsg: "Well judged. Calm, informative peer advocacy rooted in Manaakitanga changes behaviour far more reliably than confrontation—protecting both fragile flora and social cohesion."
+                    },
+                    {
+                        conceptId: 49,
+                        conceptTitle: "Integrating Mātauranga & Western Ecology",
+                        instruction: "A coastal town debates how to manage a recovering shellfish bed pressured by both summer visitors and upstream runoff. Some argue only quantitative marine surveys matter; others propose weaving customary rāhui with scientific monitoring. Why does the braided approach outperform either alone?",
+                        visualHTML: `<div>🌟</div>`,
+                        options: [
+                            "Combining quantitative ecological metrics with community-anchored rāhui unites empirical baselines with high voluntary compliance, intergenerational ethics, and catchment-wide care",
+                            "Customary rāhui automatically replaces the need for freshwater runoff controls because seasonal closures filter urban stormwater",
+                            "Keeping cultural governance strictly separate from ecological datasets prevents bias in marine population statistics"
+                        ],
+                        correctIndex: 0,
+                        hint: "Think about how biological measurement ('what is changing') pairs with culturally legitimate governance ('why communities uphold collective restraint').",
+                        successMsg: "Excellent synthesis. Braiding Mātauranga Māori and Western ecological science delivers rigorous monitoring backed by strong community legitimacy and catchment-scale accountability."
+                    },
+                    {
+                        conceptId: 50,
+                        conceptTitle: "Systems Governance: Lessons From Recovery",
+                        instruction: "From 51 surviving Kākāpō in 1995 to over 240 today—alongside rebounding Kererū in predator-controlled corridors—Aotearoa's toughest conservation turnarounds share a common blueprint. Which synthesis best transfers this lesson to emerging climate and tourism challenges?",
+                        visualHTML: `<div>🦜</div>`,
+                        options: [
+                            "Complex ecological recovery succeeds when rigorous adaptive science, Te Tiriti partnership with Tangata Whenua, sustained funding, and informed public action operate together over decades",
+                            "Species recovery proves that high-tech genetic interventions alone can rescue ecosystems even if habitat loss and visitor pressure continue unchecked",
+                            "Once an endangered population falls below 100 individuals, recovery depends strictly on relocating the entire species permanently into overseas zoos"
+                        ],
+                        correctIndex: 0,
+                        hint: "Distil the four reinforcing pillars—science, Te Tiriti partnership, sustained resourcing, and civic agency—that turn critical decline into durable recovery.",
+                        successMsg: "Tino pai rawa atu! Like the Kererū carrying canopy seeds across valleys, enduring stewardship weaves adaptive science, Te Tiriti partnership, and sustained community action across generations."
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 5. UI FEEDBACK, CONFETTI, HUB RENDERING & TRANSITION HYGIENE
+        // =========================================================================
+        function clearTrackedTimers() {
+            if (levelTransitionTimer) {
+                clearTimeout(levelTransitionTimer);
+                levelTransitionTimer = null;
+            }
+            if (loadingFadeTimer) {
+                clearTimeout(loadingFadeTimer);
+                loadingFadeTimer = null;
+            }
+        }
+
+        function hideLoadingOverlayImmediate() {
+            clearTrackedTimers();
+            const loader = document.getElementById('loading-overlay');
+            if (!loader) return;
+            loader.classList.add('hidden', 'opacity-0');
+            loader.classList.remove('flex', 'pointer-events-auto');
+        }
+
+        function resetQaUnlockButton() {
+            GameState.qaUnlocked = false;
+            const btn = document.getElementById('btn-unlock-all');
+            if (!btn) return;
+            btn.innerText = '🔓 QA: Unlock All Modules';
+            btn.className = 'game-btn px-3.5 py-1 rounded-full text-xs font-extrabold border-2 bg-amber-50 text-amber-950 border-amber-300 hover:bg-amber-100';
+        }
+
+        function updateAutoReadButtonUI() {
+            const btn = document.getElementById('btn-toggle-autoread');
+            if (!btn) return;
+            if (GameState.autoReadQuestions) {
+                btn.innerText = 'Auto-Read: On';
+                btn.className = 'game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl border-2 border-white shadow-sm whitespace-nowrap';
+            } else {
+                btn.innerText = 'Auto-Read: Off';
+                btn.className = 'game-btn bg-slate-600 hover:bg-slate-500 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl border-2 border-white shadow-sm whitespace-nowrap';
+            }
+        }
+
+        function showFieldClueBanner(type, text) {
+            const banner = document.getElementById('field-clue-banner');
+            const label = document.getElementById('field-clue-label');
+            const body = document.getElementById('field-clue-text');
+            if (!banner || !label || !body) return;
+
+            banner.classList.remove(
+                'hidden',
+                'bg-rose-50', 'border-rose-300', 'text-rose-950',
+                'bg-emerald-50', 'border-emerald-400', 'text-emerald-950'
+            );
+
+            if (type === 'hint') {
+                banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+                label.innerText = '🔎 Analytical Hint — Re-examine the Interaction';
+            } else {
+                banner.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+                label.innerText = '✅ Principle Synthesis — Verified Decision';
+            }
+            body.innerText = text;
+        }
+
+        function hideFieldClueBanner() {
+            const banner = document.getElementById('field-clue-banner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        // Tasteful Canopy-Motif Confetti
+        function burstCanopyConfetti(x, y) {
+            const symbols = ['🌿', '🪶', '🏔️', '🌊', '✨', '🌱'];
+            for (let i = 0; i < 18; i++) {
+                const particle = document.createElement('div');
+                particle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.className = 'particle drop-shadow-sm';
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 65 + Math.random() * 125;
+                particle.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * velocity}px)`);
+                particle.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * velocity}px)`);
+                particle.style.setProperty('--rot', `${Math.random() * 240 - 120}deg`);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 880);
+            }
+        }
+
+        function renderHub() {
+            const container = document.getElementById('map-nodes');
+            if (!container) return;
+            container.innerHTML = '';
+
+            levelsData.forEach((level) => {
+                const isLocked = !GameState.qaUnlocked && level.id > GameState.unlockedLevel;
+                const soloColour = level.id <= 2
+                    ? 'bg-emerald-100 text-emerald-900 border-emerald-200'
+                    : level.id <= 8
+                        ? 'bg-teal-100 text-teal-900 border-teal-200'
+                        : 'bg-fuchsia-100 text-fuchsia-950 border-fuchsia-200';
+
+                const btn = document.createElement('button');
+                btn.className = `game-btn p-4 sm:p-5 rounded-2xl border-2 sm:border-4 text-left flex items-center gap-3.5 sm:gap-4 w-full ${
+                    isLocked
+                        ? 'bg-slate-200/90 border-slate-300 level-locked text-slate-500'
+                        : 'bg-white/95 border-emerald-200/80 hover:border-teal-400 hover:bg-emerald-50/40 shadow-md'
+                }`;
+                btn.innerHTML = `
+                    <div class="text-3xl sm:text-4xl shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center ${
+                        isLocked ? 'bg-slate-300/70' : 'bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200'
+                    }">${isLocked ? '🔒' : level.icon}</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                            <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                                isLocked ? 'bg-slate-300/70 text-slate-500 border-slate-300' : soloColour
+                            }">${level.soloTag}</span>
+                        </div>
+                        <div class="font-bold text-base sm:text-xl text-slate-900 truncate serif-heading">${level.id}. ${level.title}</div>
+                        <div class="text-xs sm:text-sm font-semibold mt-0.5 truncate ${isLocked ? 'text-slate-400' : 'text-teal-800'}">${isLocked ? 'Complete previous module to unlock' : level.subject}</div>
+                    </div>
+                `;
+                if (!isLocked) btn.onclick = () => loadLevel(level, false);
+                container.appendChild(btn);
+            });
+        }
+
+        function returnToHub() {
+            stopSpeech();
+            hideLoadingOverlayImmediate();
+            hideFieldClueBanner();
+            GameState.currentScreen = 'hub';
+            GameState.isTransitioning = false;
+
+            const screenLevel = document.getElementById('screen-level');
+            const screenHub = document.getElementById('screen-hub');
+            if (screenLevel) {
+                screenLevel.classList.remove('slide-in-right');
+                screenLevel.classList.add('slide-out-right');
+            }
+            if (screenHub) {
+                screenHub.classList.remove('slide-out-left');
+                screenHub.classList.add('slide-in-right');
+            }
+            renderHub();
+        }
+
+        function loadLevel(level, isNextQuestion = false) {
+            clearTrackedTimers();
+            hideFieldClueBanner();
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.isTransitioning = false;
+
+            if (!isNextQuestion) {
+                GameState.currentQuestionIndex = 0;
+                const screenHub = document.getElementById('screen-hub');
+                const screenLevel = document.getElementById('screen-level');
+                if (screenHub) {
+                    screenHub.classList.remove('slide-in-right');
+                    screenHub.classList.add('slide-out-left');
+                }
+                if (screenLevel) {
+                    screenLevel.classList.remove('slide-out-right');
+                    screenLevel.classList.add('slide-in-right');
+                }
+            }
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+
+            // Editorial Milestone Progress Pips
+            const progressContainer = document.getElementById('level-progress');
+            progressContainer.innerHTML = '';
+            for (let i = 0; i < level.questions.length; i++) {
+                const pip = document.createElement('span');
+                if (i < GameState.currentQuestionIndex) {
+                    pip.innerText = '●';
+                    pip.className = 'text-sm sm:text-lg text-emerald-700 milestone-done';
+                } else if (i === GameState.currentQuestionIndex) {
+                    pip.innerText = '◆';
+                    pip.className = 'text-sm sm:text-lg text-fuchsia-900 milestone-active';
+                } else {
+                    pip.innerText = '○';
+                    pip.className = 'text-sm sm:text-lg text-slate-400 milestone-pending';
+                }
+                progressContainer.appendChild(pip);
+            }
+
+            document.getElementById('concept-badge').innerText = `Concept #${currentQ.conceptId} • ${currentQ.conceptTitle}`;
+            document.getElementById('solo-badge').innerText = level.soloTag;
+            document.getElementById('level-instruction').innerText = currentQ.instruction;
+            document.getElementById('level-visual').innerHTML = currentQ.visualHTML;
+
+            const tpl = document.getElementById(level.characterId) || document.getElementById('svg-kereru');
+            const charBox = document.getElementById('level-character');
+            charBox.innerHTML = tpl.innerHTML;
+            charBox.className = 'z-10 transform scale-90 sm:scale-105 origin-bottom filter drop-shadow-lg animate-float';
+
+            const optionsContainer = document.getElementById('level-options');
+            optionsContainer.innerHTML = '';
+
+            // Unbiased Fisher-Yates shuffle on indexed option objects
+            const indexedOptions = currentQ.options.map((text, idx) => ({
+                text,
+                isCorrect: idx === currentQ.correctIndex
+            }));
+            const shuffledOptions = shuffleArray(indexedOptions);
+
+            // Kererū Canopy Editorial Option Tints
+            const paletteClasses = [
+                'bg-emerald-50/90 border-emerald-300 text-emerald-950 hover:bg-emerald-100/80',
+                'bg-teal-50/90 border-teal-300 text-teal-950 hover:bg-teal-100/80',
+                'bg-fuchsia-50/80 border-fuchsia-300 text-slate-900 hover:bg-fuchsia-100/70'
+            ];
+
+            shuffledOptions.forEach((optObj, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-2 sm:gap-3 w-full';
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `option-answer-btn game-btn ${paletteClasses[idx % paletteClasses.length]} font-bold text-sm sm:text-lg py-3.5 px-4 sm:py-4 sm:px-6 rounded-2xl border-2 sm:border-4 flex-1 h-auto min-h-[72px] sm:min-h-[84px] whitespace-normal break-words leading-snug flex items-center justify-center text-left sm:text-center shadow-sm relative overflow-hidden`;
+                btn.innerHTML = `<span class="relative z-10">${optObj.text}</span>`;
+                btn.onclick = () => checkAnswer(optObj.isCorrect, level, btn);
+
+                const ttsOptionBtn = document.createElement('button');
+                ttsOptionBtn.type = 'button';
+                ttsOptionBtn.className = 'option-tts-btn game-btn bg-white/95 hover:bg-teal-50 border-teal-300 text-teal-900 rounded-2xl border-2 sm:border-4 px-3 sm:px-4 flex items-center justify-center text-lg sm:text-xl shadow-sm shrink-0';
+                ttsOptionBtn.title = 'Listen to this option';
+                ttsOptionBtn.setAttribute('aria-label', 'Listen to option: ' + optObj.text);
+                ttsOptionBtn.innerText = '🔊';
+                ttsOptionBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    if (GameState.isTransitioning) return;
+                    speak(optObj.text, null, btn);
+                };
+
+                row.appendChild(btn);
+                row.appendChild(ttsOptionBtn);
+                optionsContainer.appendChild(row);
+            });
+
+            const playArea = document.getElementById('level-playarea');
+            if (playArea) playArea.scrollTop = 0;
+
+            if (GameState.autoReadQuestions) {
+                speak(currentQ.instruction, null, document.getElementById('instruction-box'));
+            } else {
+                stopSpeech();
+            }
+        }
+
+        function checkAnswer(isCorrect, level, btnElement) {
+            if (GameState.isTransitioning) return;
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            const allBtns = document.getElementById('level-options').querySelectorAll('.option-answer-btn, .option-tts-btn');
+
+            if (isCorrect) {
+                GameState.isTransitioning = true;
+                SoundManager.playSuccess();
+                allBtns.forEach(b => b.disabled = true);
+
+                btnElement.className = "option-answer-btn game-btn bg-emerald-700 border-emerald-800 text-white font-bold text-sm sm:text-lg py-3.5 px-4 sm:py-4 sm:px-6 rounded-2xl border-2 sm:border-4 flex-1 scale-[1.015] h-auto min-h-[72px] sm:min-h-[84px] whitespace-normal break-words leading-snug flex items-center justify-center text-left sm:text-center z-10 transition-transform duration-300 shadow-lg";
+
+                const rect = btnElement.getBoundingClientRect();
+                burstCanopyConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float');
+                charEl.classList.add('animate-verified-lift');
+
+                // Dual-Coded Germane Principle Synthesis (Visual Banner + Audio)
+                showFieldClueBanner('synthesis', currentQ.successMsg);
+
+                const advanceAfterSynthesis = () => {
+                    if (GameState.currentScreen !== 'level') return;
+
+                    if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                        const loader = document.getElementById('loading-overlay');
+                        if (loader) {
+                            loader.classList.remove('hidden');
+                            loader.classList.add('flex', 'pointer-events-auto');
+                            loadingFadeTimer = setTimeout(() => loader.classList.remove('opacity-0'), 15);
+                        }
+
+                        levelTransitionTimer = setTimeout(() => {
+                            if (GameState.currentScreen !== 'level') return;
+                            GameState.currentQuestionIndex++;
+                            loadLevel(level, true);
+                            if (loader) {
+                                loader.classList.add('opacity-0');
+                                loader.classList.remove('pointer-events-auto');
+                                loadingFadeTimer = setTimeout(() => {
+                                    loader.classList.add('hidden');
+                                    loader.classList.remove('flex');
+                                }, 280);
+                            }
+                        }, 760);
+                    } else {
+                        GameState.isTransitioning = false;
+                        if (level.id === levelsData.length) {
+                            const modal = document.getElementById('modal-finale');
+                            modal.classList.remove('hidden');
+                            document.getElementById('finale-box').classList.remove('scale-90');
+                            speak("Tino Pai Rawa Atu! You completed all fifty senior secondary case briefs in Kererū's Advanced Tourism & Eco-Conservation Journey.");
+                        } else {
+                            const modal = document.getElementById('modal-success');
+                            modal.classList.remove('hidden');
+                            document.getElementById('success-box').classList.remove('scale-90');
+                            speak(`Ka pai! Module ${level.id} verified. The next module is now unlocked.`);
+                            if (GameState.unlockedLevel <= level.id) {
+                                GameState.unlockedLevel = level.id + 1;
+                            }
+                        }
+                    }
+                };
+
+                speak(currentQ.successMsg, advanceAfterSynthesis, document.getElementById('field-clue-banner'));
+            } else {
+                SoundManager.playError();
+
+                const originalClass = btnElement.className;
+                btnElement.className = "option-answer-btn game-btn bg-rose-700 border-rose-800 text-white font-bold text-sm sm:text-lg py-3.5 px-4 sm:py-4 sm:px-6 rounded-2xl border-2 sm:border-4 flex-1 h-auto min-h-[72px] sm:min-h-[84px] whitespace-normal break-words leading-snug flex items-center justify-center text-left sm:text-center shadow-md";
+                setTimeout(() => {
+                    if (!GameState.isTransitioning) btnElement.className = originalClass;
+                }, 650);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float');
+                void charEl.offsetWidth;
+                charEl.classList.add('error-shake');
+                setTimeout(() => {
+                    charEl.classList.remove('error-shake');
+                    if (!GameState.isTransitioning) {
+                        charEl.classList.add('animate-float');
+                    }
+                }, 400);
+
+                // Dual-Coded Germane Analytical Hint (Visual Banner + Audio)
+                showFieldClueBanner('hint', currentQ.hint);
+                speak(`Re-check that variable. ${currentQ.hint}`, null, document.getElementById('field-clue-banner'));
+            }
+        }
+
+        // =========================================================================
+        // 6. INITIALISATION & CONCURRENCY-GUARDED EVENT BINDING
+        // =========================================================================
+        let appBootstrapped = false;
+
+        function bootstrapApp() {
+            if (appBootstrapped) return;
+            appBootstrapped = true;
+
+            loadVoices();
+            updateAutoReadButtonUI();
+
+            // Inject Flagship Kererū SVG into Hub Badge and Finale Modal
+            const kereruTpl = document.getElementById('svg-kereru');
+            if (kereruTpl) {
+                const hubBadge = document.getElementById('hub-badge');
+                if (hubBadge) {
+                    hubBadge.innerHTML = kereruTpl.innerHTML;
+                    const badgeSvg = hubBadge.querySelector('svg');
+                    if (badgeSvg) badgeSvg.setAttribute('class', 'w-full h-full drop-shadow-md');
+                }
+                const finaleEmblem = document.getElementById('finale-kereru-emblem');
+                if (finaleEmblem) {
+                    finaleEmblem.innerHTML = kereruTpl.innerHTML;
+                }
+            }
+
+            document.getElementById('btn-back')?.addEventListener('click', () => {
+                returnToHub();
+            });
+
+            document.getElementById('btn-next')?.addEventListener('click', () => {
+                stopSpeech();
+                document.getElementById('success-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-success').classList.add('hidden'), 180);
+                returnToHub();
+            });
+
+            document.getElementById('btn-restart')?.addEventListener('click', () => {
+                stopSpeech();
+                document.getElementById('finale-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-finale').classList.add('hidden'), 180);
+                GameState.unlockedLevel = 1;
+                resetQaUnlockButton();
+                returnToHub();
+            });
+
+            document.getElementById('btn-unlock-all')?.addEventListener('click', () => {
+                if (GameState.qaUnlocked) {
+                    resetQaUnlockButton();
+                } else {
+                    GameState.qaUnlocked = true;
+                    const btn = document.getElementById('btn-unlock-all');
+                    if (btn) {
+                        btn.innerText = '🔒 QA: Reset Lock State';
+                        btn.className = 'game-btn px-3.5 py-1 rounded-full text-xs font-extrabold border-2 bg-emerald-100 text-emerald-950 border-emerald-400 hover:bg-emerald-200';
+                    }
+                }
+                renderHub();
+            });
+
+            document.getElementById('btn-speech')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') {
+                    speak(document.getElementById('hub-instruction').innerText);
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    speak(q.instruction, null, document.getElementById('instruction-box'));
+                }
+            });
+
+            document.getElementById('btn-speed')?.addEventListener('click', () => {
+                const mode = SpeechPacing.cycle();
+                document.getElementById('speed-icon').innerText = mode.icon;
+                document.getElementById('speed-label').innerText = mode.label;
+                document.getElementById('btn-speed').title = mode.title;
+
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') {
+                    speak(document.getElementById('hub-instruction').innerText);
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    speak(q.instruction, null, document.getElementById('instruction-box'));
+                }
+            });
+
+            document.getElementById('instruction-box')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    speak(q.instruction, null, document.getElementById('instruction-box'));
+                }
+            });
+
+            // Rule 5: Guard Educator Notes & Test Voice against mid-transition soft-locks
+            document.getElementById('btn-educator')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                stopSpeech();
+                loadVoices();
+                document.getElementById('modal-educator').classList.remove('hidden');
+                setTimeout(() => document.getElementById('educator-box').classList.remove('scale-90'), 10);
+            });
+
+            document.getElementById('btn-close-educator')?.addEventListener('click', () => {
+                stopSpeech();
+                document.getElementById('educator-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-educator').classList.add('hidden'), 180);
+            });
+
+            document.getElementById('voice-select')?.addEventListener('change', (e) => {
+                selectedVoiceURI = e.target.value;
+                loadVoices();
+            });
+
+            document.getElementById('btn-test-voice')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                speak("Kia ora, Senior Kaitiaki! Welcome to Kererū's Advanced Tourism & Eco-Conservation Journey across Aotearoa New Zealand. This voice engine delivers pure English audio while preserving authentic Te Reo Māori on screen.");
+            });
+
+            document.getElementById('btn-toggle-autoread')?.addEventListener('click', () => {
+                GameState.autoReadQuestions = !GameState.autoReadQuestions;
+                updateAutoReadButtonUI();
+            });
+
+            document.getElementById('btn-music')?.addEventListener('click', () => SoundManager.toggleMusic());
+            document.getElementById('btn-sfx')?.addEventListener('click', () => SoundManager.toggleSfx());
+
+            // Subtle tactile UI click chimes only on non-audio buttons so SFX never pops over speech
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest('.game-btn');
+                if (!btn) return;
+                const silentIds = ['btn-music', 'btn-sfx', 'btn-speech', 'btn-speed', 'btn-test-voice'];
+                if (silentIds.includes(btn.id) || btn.classList.contains('option-tts-btn')) return;
+                SoundManager.playClick();
+            });
+
+            renderHub();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootstrapApp);
+        } else {
+            bootstrapApp();
+        }
+    </script>
+</body>
+</html>
